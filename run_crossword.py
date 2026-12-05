@@ -1,12 +1,11 @@
-'''
+"""
 Модуль: run_crossword.py
-Назначение: Точка входа Кроссворда (Спок-семейство). Переключатель Десктоп/Смартфон и связь с БД МФО.
-'''
+Назначение: Точка входа «Спок-Ворд» (Спок-семейство). Переключатель Десктоп/Смартфон и связь с БД МФО.
+"""
 import sys
 from pathlib import Path
 import flet as ft
 
-# Подключаем общее ядро семейства (если лежит в соседней папке или внутри проекта)
 SHARED_CORE = Path(__file__).resolve().parent.parent / "music_box"
 if SHARED_CORE.exists() and str(SHARED_CORE) not in sys.path:
     sys.path.insert(0, str(SHARED_CORE))
@@ -22,16 +21,15 @@ except ImportError:
 from crossword_engine.spont_repo import get_round_cards
 from crossword_engine.blind_logic import BlindCrosswordSession
 from ui_crossword.state import CW_STATE, THEMES_GALLERY
+from ui_crossword.i18n_cw import tr
 from ui_crossword.settings_dialog import open_settings_matryoshka, open_author_envelope
 from ui_crossword.view_game import build_crossword_screen
 
 
 def main(page: ft.Page):
-    page.title = "Слепой Кроссворд — Семейство Оазис"
     page.horizontal_alignment = ft.CrossAxisAlignment.CENTER
     page.vertical_alignment = ft.MainAxisAlignment.CENTER
 
-    # Подключение к единой БД МФО семейства (общая с МузБоксом!)
     if HAS_SPOCK_CORE:
         db_path = str(SHARED_CORE / "spock_cabinet.db") if SHARED_CORE.exists() else "spock_cabinet.db"
         db = SpockCabinetDB(db_path=db_path)
@@ -50,26 +48,19 @@ def main(page: ft.Page):
         page.show_dialog(ft.SnackBar(content=ft.Text(msg, size=12), bgcolor=color))
 
     def start_new_round():
-        CW_STATE["edit_mode"] = False
-        CW_STATE["feedback_msg"] = "Новый раунд из 4 слов! Свайпай или жми кнопки."
-        CW_STATE["feedback_ok"] = True
+        CW_STATE.update({"edit_mode": False, "feedback_key": "msg_start", "feedback_kw": {}, "feedback_ok": True})
         session_holder["s"] = BlindCrosswordSession(get_round_cards(CW_STATE["lang"], CW_STATE["slang_key"], 4))
         render()
 
     def handle_swipe(direction: str):
         s = session_holder["s"]
-        if direction in ("UP", "DOWN"):
-            s.swipe(direction)
-            CW_STATE["edit_mode"] = True
-            CW_STATE["feedback_msg"] = "🐱 Ручная правка клеток (-1). Введите слово и нажмите ОК."
-            CW_STATE["feedback_ok"] = False
-            render()
-            return
-
-        ok, msg, moved_next = s.swipe(direction)
-        CW_STATE["edit_mode"] = False
-        CW_STATE["feedback_msg"] = msg
-        CW_STATE["feedback_ok"] = ok
+        ok, msg_key, msg_kw = s.swipe(direction)
+        CW_STATE.update({
+            "edit_mode": direction in ("UP", "DOWN"),
+            "feedback_key": msg_key,
+            "feedback_kw": msg_kw,
+            "feedback_ok": ok,
+        })
 
         if s.is_finished:
             earned = s.get_summary()["earned_mfo"]
@@ -81,9 +72,7 @@ def main(page: ft.Page):
 
     def handle_save_cells(new_word: str):
         session_holder["s"].apply_cell_edit(new_word)
-        CW_STATE["edit_mode"] = False
-        CW_STATE["feedback_msg"] = "Буквы в клетках обновлены! Жми «➡️ В точку!»"
-        CW_STATE["feedback_ok"] = True
+        CW_STATE.update({"edit_mode": False, "feedback_key": "msg_updated", "feedback_kw": {}, "feedback_ok": True})
         render()
 
     def cycle_lang():
@@ -93,15 +82,16 @@ def main(page: ft.Page):
         start_new_round()
 
     def show_lk_dialog():
+        lang = CW_STATE["lang"]
         dlg = ft.AlertDialog(
             modal=True,
-            title=ft.Text("👤 Единый Паспорт Спок-Семейства", size=15, weight=ft.FontWeight.BOLD),
+            title=ft.Text(tr(lang, "lk_title"), size=15, weight=ft.FontWeight.BOLD),
             content=ft.Column([
                 ft.Text(f"ID: {CW_STATE['user_id']}", size=12),
-                ft.Text(f"Общий баланс МФО (Кроссворд + МузБокс): {CW_STATE['balance_mfo']}", size=13, weight=ft.FontWeight.BOLD, color=ft.Colors.AMBER_300),
-                ft.Text(f"Ключ восстановления:\n{CW_STATE['recovery_seed']}", size=12, color=ft.Colors.CYAN_200),
+                ft.Text(tr(lang, "lk_bal", bal=CW_STATE["balance_mfo"]), size=13, weight=ft.FontWeight.BOLD, color=ft.Colors.AMBER_300),
+                ft.Text(tr(lang, "lk_seed", seed=CW_STATE["recovery_seed"]), size=12, color=ft.Colors.CYAN_200),
             ], tight=True, spacing=8),
-            actions=[ft.TextButton(content=ft.Text("Закрыть"), on_click=lambda _: page.pop_dialog())],
+            actions=[ft.TextButton(content=ft.Text(tr(lang, "close")), on_click=lambda _: page.pop_dialog())],
         )
         page.show_dialog(dlg)
 
@@ -109,6 +99,7 @@ def main(page: ft.Page):
         page.controls.clear()
         is_mob = CW_STATE["is_mobile"]
         t_cfg = THEMES_GALLERY.get(CW_STATE["theme_key"], THEMES_GALLERY["color"])
+        page.title = tr(CW_STATE["lang"], "win_title")
         page.theme_mode, page.bgcolor = t_cfg["mode"], t_cfg["page_bg"]
 
         body = build_crossword_screen(
@@ -119,14 +110,12 @@ def main(page: ft.Page):
             on_cycle_lang=cycle_lang,
             on_open_settings=lambda: open_settings_matryoshka(page, start_new_round),
             on_open_lk=show_lk_dialog,
-            on_open_mail=lambda: open_author_envelope(page, lambda txt: notify("✉️ Письмо отправлено автору!", ft.Colors.GREEN_800)),
+            on_open_mail=lambda: open_author_envelope(page, lambda txt: notify("✉️ OK", ft.Colors.GREEN_800)),
         )
 
-        # Иконка-переключатель Десктоп <-> Смартфон сбоку от рамки (как в МузБоксе)
         side_toggle = ft.IconButton(
             icon=ft.Icons.DESKTOP_WINDOWS if is_mob else ft.Icons.SMARTPHONE,
             bgcolor=t_cfg["frame_bg"],
-            tooltip="Переключить вид: Десктоп / Смартфон",
             on_click=lambda _: (CW_STATE.update({"is_mobile": not is_mob}), render()),
         )
 

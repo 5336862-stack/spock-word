@@ -1,9 +1,10 @@
 """
 Модуль: ui_crossword/settings_dialog.py
-Назначение: «Матрёшка настроек» с адаптивной вёрсткой под смартфон и Конвертик Автору.
+Назначение: «Матрёшка настроек» с адаптивной вёрсткой, локализацией RU/EN/IT и Конвертиком Автору.
 """
 import flet as ft
 from ui_crossword.state import CW_STATE, THEMES_GALLERY, PRESETS_CONFIG, AUTHOR_CONTACTS
+from ui_crossword.i18n_cw import tr
 from crossword_engine.spont_repo import SLANG_STYLES
 
 
@@ -33,7 +34,7 @@ def open_settings_matryoshka(page: ft.Page, on_apply):
         page.update()
 
     inverted_row = _adaptive_switch(
-        "🔄 Режим «Наизнанку» (слово → 2 определения)",
+        tr(lang, "set_inv"),
         CW_STATE.get("inverted_mode", False),
         lambda e: CW_STATE.update({"inverted_mode": e.control.value}),
     )
@@ -45,31 +46,31 @@ def open_settings_matryoshka(page: ft.Page, on_apply):
     )
 
     slang_dd = ft.Dropdown(
-        label="Сленг определений",
+        label=tr(lang, "set_slang"),
         value=CW_STATE["slang_key"],
         options=[ft.dropdown.Option(k, v.get(lang, v["ru"])) for k, v in SLANG_STYLES.items()],
         on_select=lambda e: CW_STATE.update({"slang_key": e.control.value}),
     )
 
     theme_dd = ft.Dropdown(
-        label="Тема экрана",
+        label=tr(lang, "set_theme"),
         value=CW_STATE["theme_key"],
         options=[ft.dropdown.Option(k, v["label"]) for k, v in THEMES_GALLERY.items()],
         on_select=lambda e: CW_STATE.update({"theme_key": e.control.value}),
     )
 
     timer_row = _adaptive_switch(
-        "Показывать таймер на экране",
+        tr(lang, "set_timer"),
         CW_STATE["show_timer"],
         lambda e: CW_STATE.update({"show_timer": e.control.value}),
     )
 
     custom_box = ft.Container(
         content=ft.Column([
-            ft.Text("🛠️ Тонкая настройка:", size=12, weight=ft.FontWeight.BOLD, color=ft.Colors.AMBER_300),
+            ft.Text(tr(lang, "set_fine"), size=12, weight=ft.FontWeight.BOLD, color=ft.Colors.AMBER_300),
             slang_dd,
             timer_row,
-            ft.Text("🔒 Штраф (-1) и шаг МФО зафиксированы.", size=11, color=ft.Colors.GREY_500),
+            ft.Text(tr(lang, "set_lock"), size=11, color=ft.Colors.GREY_500),
         ], spacing=8),
         visible=(CW_STATE["preset_key"] == "custom"),
         padding=10,
@@ -79,14 +80,14 @@ def open_settings_matryoshka(page: ft.Page, on_apply):
 
     dlg = ft.AlertDialog(
         modal=True,
-        title=ft.Text("⚙️ Настройки (Матрёшка)", size=15, weight=ft.FontWeight.BOLD),
+        title=ft.Text(tr(lang, "set_title"), size=15, weight=ft.FontWeight.BOLD),
         content=ft.Container(
             width=w,
             content=ft.Column([inverted_row, ft.Divider(height=1), preset_radios, theme_dd, custom_box], tight=True, spacing=8, scroll=ft.ScrollMode.AUTO),
         ),
         actions=[
             ft.Button(
-                content=ft.Text("Готово", color=ft.Colors.WHITE),
+                content=ft.Text(tr(lang, "done"), color=ft.Colors.WHITE),
                 bgcolor=ft.Colors.GREEN_700,
                 on_click=lambda _: (page.pop_dialog(), on_apply()),
             )
@@ -96,7 +97,8 @@ def open_settings_matryoshka(page: ft.Page, on_apply):
 
 
 def open_author_envelope(page: ft.Page, on_send_cb):
-    msg_field = ft.TextField(label="Письмо автору семейства Оазис", multiline=True, min_lines=3, max_lines=4)
+    lang = CW_STATE["lang"]
+    msg_field = ft.TextField(label=tr(lang, "author"), multiline=True, min_lines=3, max_lines=4)
 
     def send(_):
         txt = msg_field.value.strip()
@@ -106,15 +108,14 @@ def open_author_envelope(page: ft.Page, on_send_cb):
 
     dlg = ft.AlertDialog(
         modal=True,
-        title=ft.Row([ft.Icon(ft.Icons.MAIL_OUTLINE, color=ft.Colors.AMBER_300), ft.Text("Конвертик Автору", size=15)]),
+        title=ft.Row([ft.Icon(ft.Icons.MAIL_OUTLINE, color=ft.Colors.AMBER_300), ft.Text(tr(lang, "author"), size=15)]),
         content=ft.Container(
             width=260 if CW_STATE["is_mobile"] else 380,
             content=ft.Column([ft.Text(AUTHOR_CONTACTS["email"], size=12, color=ft.Colors.AMBER_200), msg_field], tight=True),
         ),
         actions=[
-            ft.TextButton(content=ft.Text("Отмена"), on_click=lambda _: page.pop_dialog()),
-            ft.Button(content=ft.Text("Отправить", color=ft.Colors.WHITE), bgcolor=ft.Colors.GREEN_700, on_click=send),
+            ft.TextButton(content=ft.Text(tr(lang, "close")), on_click=lambda _: page.pop_dialog()),
+            ft.Button(content=ft.Text(tr(lang, "done"), color=ft.Colors.WHITE), bgcolor=ft.Colors.GREEN_700, on_click=send),
         ],
     )
     page.show_dialog(dlg)
-
