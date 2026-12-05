@@ -1,0 +1,14 @@
+﻿__pycache__/
+*.py[cod]
+*.bak
+*.db
+*.sqlite3
+.venv/
+venv/
+.idea/
+.vscode/
+dist/
+build/
+*.spec
+apply.py
+Структура папок и файлов Проекта*.txt
