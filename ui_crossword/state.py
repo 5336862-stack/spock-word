@@ -1,6 +1,6 @@
 """
 Модуль: ui_crossword/state.py
-Назначение: Состояние интерфейса Кроссворда, темы оформления и пресеты «Матрёшки настроек».
+Назначение: Состояние интерфейса Кроссворда, темы оформления, фильтр тем и антиповтор.
 """
 import flet as ft
 
@@ -44,6 +44,8 @@ CW_STATE = {
     "theme_key": "color",
     "preset_key": "mocking",
     "slang_key": "mocking",
+    "selected_topics": [],
+    "seen_ids": set(),
     "show_timer": False,
     "voice_on": True,
     "font_scale": 1.0,

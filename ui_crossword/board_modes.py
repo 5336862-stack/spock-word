@@ -1,6 +1,6 @@
 """
 Модуль: ui_crossword/board_modes.py
-Назначение: Отрисовка игровых режимов (Классический, «Наизнанку» и Финиш раунда).
+Назначение: Отрисовка игровых режимов (Классический, «Наизнанку» и Финиш раунда) с адаптацией под узкий экран.
 """
 import time
 import flet as ft
@@ -8,7 +8,6 @@ from ui_crossword.state import CW_STATE
 from ui_crossword.i18n_cw import tr
 from ui_crossword.widgets_cw import swipe_btn
 from crossword_engine.spont_repo import SLANG_STYLES
-
 
 def build_round_finished(session, t_cfg: dict, lang: str, on_restart) -> ft.Container:
     sm = session.get_summary()
@@ -23,9 +22,9 @@ def build_round_finished(session, t_cfg: dict, lang: str, on_restart) -> ft.Cont
         padding=16, bgcolor=t_cfg["card_bg"], border_radius=12,
     )
 
-
 def build_active_board(session, t_cfg: dict, lang: str, on_swipe, on_save_cells) -> ft.Column:
     scale = CW_STATE["font_scale"]
+    is_mob = CW_STATE["is_mobile"]
     is_inv = CW_STATE.get("inverted_mode", False)
     slang_lbl = SLANG_STYLES.get(CW_STATE["slang_key"], {}).get(lang, "")
     item = session.current_card
@@ -34,29 +33,30 @@ def build_active_board(session, t_cfg: dict, lang: str, on_swipe, on_save_cells)
     timer_str = f" • ⏱️{elapsed}s" if CW_STATE["show_timer"] else ""
     mode_tag = tr(lang, "inverted") if is_inv else slang_lbl
     meta_line = ft.Row([
-        ft.Text(f"{tr(lang, 'score')}: {session.score}{timer_str}", size=12, weight=ft.FontWeight.BOLD, color=t_cfg["accent"]),
-        ft.Text(f"[{mode_tag}] {item['dir']}", size=11, color=ft.Colors.GREY_400),
+        ft.Text(f"{tr(lang, 'score')}: {session.score}{timer_str}", size=11 if is_mob else 12, weight=ft.FontWeight.BOLD, color=t_cfg["accent"]),
+        ft.Text(f"[{mode_tag}] {item['dir']}", size=10 if is_mob else 11, color=ft.Colors.GREY_400),
     ], alignment=ft.MainAxisAlignment.SPACE_BETWEEN)
 
     fb_txt = tr(lang, CW_STATE.get("feedback_key", "msg_start"), **CW_STATE.get("feedback_kw", {}))
     fb_line = ft.Text(fb_txt, size=12, color=ft.Colors.GREEN_300 if CW_STATE["feedback_ok"] else ft.Colors.RED_300, text_align=ft.TextAlign.CENTER)
 
     if is_inv:
-        word_banner = ft.Container(content=ft.Text(item["word"], size=int(22 * scale), weight=ft.FontWeight.BOLD, color=t_cfg["accent"], text_align=ft.TextAlign.CENTER), padding=10, bgcolor=t_cfg["card_bg"], border_radius=10, border=ft.Border.all(1, t_cfg["accent"]))
+        word_banner = ft.Container(content=ft.Text(item["word"], size=int(20 * scale), weight=ft.FontWeight.BOLD, color=t_cfg["accent"], text_align=ft.TextAlign.CENTER), padding=10, bgcolor=t_cfg["card_bg"], border_radius=10, border=ft.Border.all(1, t_cfg["accent"]))
         swap = (session.index % 2 == 1)
         l_clue, r_clue = (item["fake_clue"], item["clue"]) if swap else (item["clue"], item["fake_clue"])
         opt_cards = ft.Row([
-            ft.Container(content=ft.Text(l_clue, size=12), padding=10, bgcolor=ft.Colors.SURFACE_CONTAINER_HIGH, border_radius=8, expand=True, ink=True, on_click=lambda _: on_swipe("INV_LEFT")),
-            ft.Container(content=ft.Text(r_clue, size=12), padding=10, bgcolor=ft.Colors.SURFACE_CONTAINER_HIGH, border_radius=8, expand=True, ink=True, on_click=lambda _: on_swipe("INV_RIGHT")),
-        ], spacing=8)
+            ft.Container(content=ft.Text(l_clue, size=11 if is_mob else 12), padding=8, bgcolor=ft.Colors.SURFACE_CONTAINER_HIGH, border_radius=8, expand=True, ink=True, on_click=lambda _: on_swipe("INV_LEFT")),
+            ft.Container(content=ft.Text(r_clue, size=11 if is_mob else 12), padding=8, bgcolor=ft.Colors.SURFACE_CONTAINER_HIGH, border_radius=8, expand=True, ink=True, on_click=lambda _: on_swipe("INV_RIGHT")),
+        ], spacing=6)
         btns = ft.Row([
             swipe_btn(tr(lang, "inv_left"), ft.Icons.ARROW_BACK, True, ft.Colors.INDIGO_700, lambda _: on_swipe("INV_LEFT")),
             swipe_btn(tr(lang, "inv_right"), ft.Icons.ARROW_FORWARD, True, ft.Colors.INDIGO_700, lambda _: on_swipe("INV_RIGHT")),
-        ], spacing=8)
+        ], spacing=6)
         return ft.Column([meta_line, word_banner, opt_cards, fb_line, btns], spacing=8, horizontal_alignment=ft.CrossAxisAlignment.STRETCH)
 
-    clue_card = ft.Container(content=ft.Text(item["clue"], size=int(15 * scale), text_align=ft.TextAlign.CENTER), padding=12, bgcolor=t_cfg["card_bg"], border_radius=10, border=ft.Border.all(1, t_cfg["accent"]))
-    cells_row = ft.Row([ft.Container(content=ft.Text(ch, size=int(20 * scale), weight=ft.FontWeight.BOLD), width=30, height=36, alignment=ft.Alignment.CENTER, bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST, border_radius=6, border=ft.Border.all(1, t_cfg["accent"])) for ch in session.current_ai_word], alignment=ft.MainAxisAlignment.CENTER, wrap=True, spacing=4)
+    clue_card = ft.Container(content=ft.Text(item["clue"], size=int((14 if is_mob else 15) * scale), text_align=ft.TextAlign.CENTER), padding=10, bgcolor=t_cfg["card_bg"], border_radius=10, border=ft.Border.all(1, t_cfg["accent"]))
+    cw, ch_h = (25, 31) if is_mob else (30, 36)
+    cells_row = ft.Row([ft.Container(content=ft.Text(ch, size=int((16 if is_mob else 20) * scale), weight=ft.FontWeight.BOLD), width=cw, height=ch_h, alignment=ft.Alignment.CENTER, bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST, border_radius=5, border=ft.Border.all(1, t_cfg["accent"])) for ch in session.current_ai_word], alignment=ft.MainAxisAlignment.CENTER, wrap=True, spacing=3)
     cell_input = ft.TextField(value=session.current_ai_word, text_align=ft.TextAlign.CENTER, capitalization=ft.TextCapitalization.CHARACTERS, expand=True, dense=True)
     edit_panel = ft.Row([cell_input, ft.Button(content=ft.Text("OK", color=ft.Colors.WHITE), bgcolor=ft.Colors.GREEN_700, on_click=lambda _: on_save_cells(cell_input.value))], visible=CW_STATE["edit_mode"], spacing=6)
 
@@ -64,10 +64,10 @@ def build_active_board(session, t_cfg: dict, lang: str, on_swipe, on_save_cells)
         ft.Row([
             swipe_btn(tr(lang, "btn_left"), ft.Icons.ARROW_BACK, True, ft.Colors.RED_900, lambda _: on_swipe("LEFT")),
             swipe_btn(tr(lang, "btn_right"), ft.Icons.ARROW_FORWARD, True, ft.Colors.GREEN_800, lambda _: on_swipe("RIGHT")),
-        ], spacing=8),
+        ], spacing=6),
         ft.Row([
             swipe_btn(tr(lang, "btn_up"), ft.Icons.ARROW_UPWARD, False, ft.Colors.SURFACE_CONTAINER_HIGH, lambda _: on_swipe("UP")),
             swipe_btn(tr(lang, "btn_down"), ft.Icons.ARROW_DOWNWARD, False, ft.Colors.SURFACE_CONTAINER_HIGH, lambda _: on_swipe("DOWN")),
-        ], spacing=8),
+        ], spacing=6),
     ], spacing=6)
     return ft.Column([meta_line, clue_card, cells_row, edit_panel, fb_line, btns], spacing=8, horizontal_alignment=ft.CrossAxisAlignment.STRETCH)
