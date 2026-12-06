@@ -1,0 +1,60 @@
+name: Build Spock-Word APK & Windows
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.5)'
+        required: true
+        default: 'v1.5'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build ${{ matrix.os }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: apk
+            runner: ubuntu-latest
+            target: apk
+          - os: windows
+            runner: windows-latest
+            target: windows
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare entrypoint
+        shell: bash
+        run: |
+          cp run_crossword.py main.py
+          mkdir -p assets
+          cp -r packs assets/packs
+      - name: Build Flet App
+        id: build
+        uses: flet-dev/flet-build-action@v1
+        with:
+          target: ${{ matrix.target }}
+          project-name: spock-word
+          product-name: Spock-Word
+          org-name: ru.coperpetuum
+      - name: Rename artifact
+        shell: bash
+        run: |
+          mkdir -p dist
+          if [ "${{ matrix.target }}" = "apk" ]; then
+            cp build/apk/*.apk dist/spock-word.apk
+          else
+            cd build/windows && 7z a ../../dist/spock-word-windows.zip *
+          fi
+      - name: Upload to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          files: dist/*
