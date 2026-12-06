@@ -12,3 +12,4 @@ build/
 *.spec
 apply.py
 Структура папок и файлов Проекта*.txt
+packs/.ads_cache.json

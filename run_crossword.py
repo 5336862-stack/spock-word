@@ -7,7 +7,11 @@ import time
 from pathlib import Path
 import flet as ft
 
-SHARED_CORE = Path(__file__).resolve().parent.parent / "music_box"
+_CANDIDATES = [
+    Path(__file__).resolve().parent.parent / "music_box",
+    Path(r"D:\A_\A\_Obmen___\_MuzAvtomat\music_box"),
+]
+SHARED_CORE = next((p for p in _CANDIDATES if p.exists()), _CANDIDATES[0])
 if SHARED_CORE.exists() and str(SHARED_CORE) not in sys.path:
     sys.path.insert(0, str(SHARED_CORE))
 
