@@ -6,7 +6,6 @@ import flet as ft
 
 THEMES_GALLERY = {
     "color": {
-        "label": "🎨 Цветная",
         "mode": ft.ThemeMode.DARK,
         "page_bg": ft.Colors.INDIGO_900,
         "frame_bg": ft.Colors.DEEP_PURPLE_900,
@@ -14,7 +13,6 @@ THEMES_GALLERY = {
         "card_bg": ft.Colors.INDIGO_800,
     },
     "light": {
-        "label": "☀️ Светлая",
         "mode": ft.ThemeMode.LIGHT,
         "page_bg": ft.Colors.BLUE_GREY_100,
         "frame_bg": ft.Colors.WHITE,
@@ -22,7 +20,6 @@ THEMES_GALLERY = {
         "card_bg": ft.Colors.BLUE_GREY_50,
     },
     "dark": {
-        "label": "🌑 Тёмная",
         "mode": ft.ThemeMode.DARK,
         "page_bg": ft.Colors.BLUE_GREY_900,
         "frame_bg": ft.Colors.BLUE_GREY_800,
@@ -32,15 +29,16 @@ THEMES_GALLERY = {
 }
 
 PRESETS_CONFIG = {
-    "youth": {"label": "⚡ Молодёжный", "slang": "youth", "show_timer": False, "voice": True, "font_scale": 1.0},
-    "business": {"label": "💼 Деловой", "slang": "business", "show_timer": True, "voice": False, "font_scale": 1.0},
-    "senior": {"label": "👓 Пенсионерский", "slang": "business", "show_timer": False, "voice": True, "font_scale": 1.25},
-    "mocking": {"label": "🃏 Насмешливый", "slang": "mocking", "show_timer": False, "voice": True, "font_scale": 1.0},
-    "custom": {"label": "🛠️ Пользовательский", "slang": "mocking", "show_timer": True, "voice": True, "font_scale": 1.0},
+    "youth": {"slang": "youth", "show_timer": False, "voice": True},
+    "business": {"slang": "business", "show_timer": True, "voice": False},
+    "romantic": {"slang": "romantic", "show_timer": False, "voice": True},
+    "mocking": {"slang": "mocking", "show_timer": False, "voice": True},
+    "custom": {"slang": "mocking", "show_timer": True, "voice": True},
 }
 
 CW_STATE = {
     "lang": "ru",
+    "game_mode": "classic",
     "theme_key": "color",
     "preset_key": "mocking",
     "slang_key": "mocking",
@@ -61,7 +59,7 @@ CW_STATE = {
 }
 
 AUTHOR_CONTACTS = {
-    "email": "author@musicbox-lab.ru",
+    "email": "author@coperpetuum.ru",
     "max": "https://max.ru",
     "tg": "https://t.me",
     "wa": "https://wa.me",

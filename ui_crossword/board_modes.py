@@ -25,13 +25,13 @@ def build_round_finished(session, t_cfg: dict, lang: str, on_restart) -> ft.Cont
 def build_active_board(session, t_cfg: dict, lang: str, on_swipe, on_save_cells) -> ft.Column:
     scale = CW_STATE["font_scale"]
     is_mob = CW_STATE["is_mobile"]
-    is_inv = CW_STATE.get("inverted_mode", False)
+    is_inv = (CW_STATE.get("game_mode") == "inverted")
     slang_lbl = SLANG_STYLES.get(CW_STATE["slang_key"], {}).get(lang, "")
     item = session.current_card
 
     elapsed = round(time.time() - session.start_time, 1)
     timer_str = f" • ⏱️{elapsed}s" if CW_STATE["show_timer"] else ""
-    mode_tag = tr(lang, "inverted") if is_inv else slang_lbl
+    mode_tag = tr(lang, "mode_inverted") if is_inv else slang_lbl
     meta_line = ft.Row([
         ft.Text(f"{tr(lang, 'score')}: {session.score}{timer_str}", size=11 if is_mob else 12, weight=ft.FontWeight.BOLD, color=t_cfg["accent"]),
         ft.Text(f"[{mode_tag}] {item['dir']}", size=10 if is_mob else 11, color=ft.Colors.GREY_400),
@@ -55,8 +55,11 @@ def build_active_board(session, t_cfg: dict, lang: str, on_swipe, on_save_cells)
         return ft.Column([meta_line, word_banner, opt_cards, fb_line, btns], spacing=8, horizontal_alignment=ft.CrossAxisAlignment.STRETCH)
 
     clue_card = ft.Container(content=ft.Text(item["clue"], size=int((14 if is_mob else 15) * scale), text_align=ft.TextAlign.CENTER), padding=10, bgcolor=t_cfg["card_bg"], border_radius=10, border=ft.Border.all(1, t_cfg["accent"]))
-    cw, ch_h = (25, 31) if is_mob else (30, 36)
-    cells_row = ft.Row([ft.Container(content=ft.Text(ch, size=int((16 if is_mob else 20) * scale), weight=ft.FontWeight.BOLD), width=cw, height=ch_h, alignment=ft.Alignment.CENTER, bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST, border_radius=5, border=ft.Border.all(1, t_cfg["accent"])) for ch in session.current_ai_word], alignment=ft.MainAxisAlignment.CENTER, wrap=True, spacing=3)
+    w_len = max(1, len(session.current_ai_word))
+    cw = min(25, max(17, 290 // w_len)) if is_mob else 30
+    ch_h = (cw + 6) if is_mob else 36
+    cell_font = int((13 if (is_mob and w_len > 11) else (16 if is_mob else 20)) * scale)
+    cells_row = ft.Row([ft.Container(content=ft.Text(ch, size=cell_font, weight=ft.FontWeight.BOLD), width=cw, height=ch_h, alignment=ft.Alignment.CENTER, bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST, border_radius=5, border=ft.Border.all(1, t_cfg["accent"])) for ch in session.current_ai_word], alignment=ft.MainAxisAlignment.CENTER, wrap=False, spacing=2 if (is_mob and w_len > 11) else 3)
     cell_input = ft.TextField(value=session.current_ai_word, text_align=ft.TextAlign.CENTER, capitalization=ft.TextCapitalization.CHARACTERS, expand=True, dense=True)
     edit_panel = ft.Row([cell_input, ft.Button(content=ft.Text("OK", color=ft.Colors.WHITE), bgcolor=ft.Colors.GREEN_700, on_click=lambda _: on_save_cells(cell_input.value))], visible=CW_STATE["edit_mode"], spacing=6)
 
