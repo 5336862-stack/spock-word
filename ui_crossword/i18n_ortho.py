@@ -1,6 +1,6 @@
 """
 Модуль: ui_crossword/i18n_ortho.py
-Назначение: Локализация режима «Спок-опрос» (Орфография) и рекламного слота Оазис на RU / EN / IT.
+Назначение: Локализация режима «Спок-опрос» (Орфография), рекламного слота и ЛК на RU / EN / IT.
 """
 
 ORTHO_STRINGS = {
@@ -10,6 +10,10 @@ ORTHO_STRINGS = {
         "promo_lang": "360 карточек на RU / EN / IT — тренируй языки в Оазисе!",
         "promo_partner": "Витрина Оазис: полезные сервисы и партнёры проекта.",
         "ad_mute_tip": "Скрыть баннер на 24 часа за 3 МФО",
+        "lk_copy": "Скопировать ключ", "lk_copied": "Ключ скопирован в буфер!",
+        "lk_restore_lbl": "Перенос кошелька (введите 6 слов через дефис):",
+        "lk_restore_btn": "Привязать ключ", "lk_restored": "Паспорт и баланс МФО синхронизированы!",
+        "lk_bad_seed": "Нужно ровно 6 слов через дефис (например: слово-слово-...)",
         "ortho_picked": "Выбрано: {cur}/{req}", "ortho_task": "Отметь {req} слов без ошибок",
         "ortho_check": "Проверить грамотность", "ortho_res": "Грамотность: {pct}% ({hits}/{total})",
         "ortho_v_mocking_high": "Словарь Ожегова нервно курит в сторонке!", "ortho_v_mocking_mid": "Почти интеллигенция, но пара опечаток проскочила.",
@@ -25,6 +29,10 @@ ORTHO_STRINGS = {
         "promo_lang": "360 cards in RU / EN / IT — train languages in Oasis!",
         "promo_partner": "Oasis Showcase: useful tools & family partners.",
         "ad_mute_tip": "Hide banner for 24h for 3 MFI",
+        "lk_copy": "Copy key", "lk_copied": "Key copied to clipboard!",
+        "lk_restore_lbl": "Restore wallet (enter 6 hyphenated words):",
+        "lk_restore_btn": "Link Key", "lk_restored": "Passport and MFI balance synced!",
+        "lk_bad_seed": "Enter exactly 6 hyphenated words (e.g. word-word-...)",
         "ortho_picked": "Picked: {cur}/{req}", "ortho_task": "Pick {req} correctly spelled words",
         "ortho_check": "Check Spelling", "ortho_res": "Literacy: {pct}% ({hits}/{total})",
         "ortho_v_mocking_high": "Oxford Dictionary is taking notes from you!", "ortho_v_mocking_mid": "Almost a scholar, though a couple typos slipped by.",
@@ -40,6 +48,10 @@ ORTHO_STRINGS = {
         "promo_lang": "360 carte in RU / EN / IT — allena le lingue in Oasi!",
         "promo_partner": "Vetrina Oasi: servizi utili e partner del progetto.",
         "ad_mute_tip": "Nascondi banner per 24 ore a 3 MFI",
+        "lk_copy": "Copia chiave", "lk_copied": "Chiave copiata negli appunti!",
+        "lk_restore_lbl": "Ripristina portafoglio (6 parole con trattino):",
+        "lk_restore_btn": "Collega chiave", "lk_restored": "Passaporto e saldo MFI sincronizzati!",
+        "lk_bad_seed": "Inserisci esattamente 6 parole separate da trattino",
         "ortho_picked": "Scelte: {cur}/{req}", "ortho_task": "Segna {req} parole scritte bene",
         "ortho_check": "Verifica ortografia", "ortho_res": "Ortografia: {pct}% ({hits}/{total})",
         "ortho_v_mocking_high": "L'Accademia della Crusca prende appunti da te!", "ortho_v_mocking_mid": "Quasi perfetto, ma qualche doppia ti è sfuggita.",
@@ -47,6 +59,6 @@ ORTHO_STRINGS = {
         "ortho_v_youth_mid": "Buon livello, ma il T9 ti salva ancora la vita.", "ortho_v_youth_low": "Serve subito una patch per il vocabolario, bro!",
         "ortho_v_business_high": "Livello impeccabile di ortografia formale.", "ortho_v_business_mid": "Risultato discreto, consigliata una rilettura.",
         "ortho_v_business_low": "Troppi errori rilevati, necessaria revisione.", "ortho_v_romantic_high": "Le tue parole scorrono come pura poesia senza macchia.",
-        "ortho_v_romantic_mid": "I piccoli errori aggiungono solo un pizzico di fascino.", "ortho_v_romantic_low": "L'amore fa girare la testa e le lettere danzano.",
+        "ortho_v_romantic_mid": "I piccoli errori aggiugono solo un pizzico di fascino.", "ortho_v_romantic_low": "L'amore fa girare la testa e le lettere danzano.",
     },
 }

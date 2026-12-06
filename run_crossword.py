@@ -27,6 +27,7 @@ from crossword_engine.sound_fx import play_fx
 from ui_crossword.state import CW_STATE, THEMES_GALLERY
 from ui_crossword.i18n_cw import tr
 from ui_crossword.settings_dialog import open_settings_matryoshka, open_author_envelope
+from ui_crossword.lk_dialog import open_passport_dialog
 from ui_crossword.view_game import build_crossword_screen
 
 def main(page: ft.Page):
@@ -118,19 +119,6 @@ def main(page: ft.Page):
             sync_packs_background(topics=CW_STATE["selected_topics"], lang=new_lang, on_updated=start_new_round)
         start_new_round()
 
-    def show_lk_dialog():
-        lang = CW_STATE["lang"]
-        dlg = ft.AlertDialog(
-            modal=True, title=ft.Text(tr(lang, "lk_title"), size=15, weight=ft.FontWeight.BOLD),
-            content=ft.Column([
-                ft.Text(f"ID: {CW_STATE['user_id']}", size=12),
-                ft.Text(tr(lang, "lk_bal", bal=CW_STATE["balance_mfo"]), size=13, weight=ft.FontWeight.BOLD, color=ft.Colors.AMBER_300),
-                ft.Text(tr(lang, "lk_seed", seed=CW_STATE["recovery_seed"]), size=12, color=ft.Colors.CYAN_200),
-            ], tight=True, spacing=8),
-            actions=[ft.TextButton(content=ft.Text(tr(lang, "close")), on_click=lambda _: page.pop_dialog())],
-        )
-        page.show_dialog(dlg)
-
     def render():
         page.controls.clear()
         real_narrow = bool(page.width and page.width < 600)
@@ -145,7 +133,8 @@ def main(page: ft.Page):
             on_ortho_toggle=handle_ortho_toggle, on_ortho_submit=handle_ortho_submit,
             on_spend_mfo=handle_spend_mfo, on_restart=start_new_round, on_cycle_lang=cycle_lang,
             on_toggle_sound=toggle_sound, on_open_settings=lambda: open_settings_matryoshka(page, start_new_round),
-            on_open_lk=show_lk_dialog, on_open_mail=lambda: open_author_envelope(page, lambda _: page.show_dialog(ft.SnackBar(content=ft.Text("✉️ OK", size=12), bgcolor=ft.Colors.GREEN_800))),
+            on_open_lk=lambda: open_passport_dialog(page, id_store, render),
+            on_open_mail=lambda: open_author_envelope(page, lambda _: page.show_dialog(ft.SnackBar(content=ft.Text("✉️ OK", size=12), bgcolor=ft.Colors.GREEN_800))),
         )
         frame = ft.Container(
             content=body, width=None if real_narrow else (375 if is_mob else 880),
