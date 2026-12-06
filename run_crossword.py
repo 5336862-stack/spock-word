@@ -1,6 +1,6 @@
 """
 Модуль: run_crossword.py
-Назначение: Точка входа «Спок-Ворд» (Спок-семейство). Авто-подкачка пакетов, 3 режима и связь с БД МФО.
+Назначение: Точка входа «Спок-Ворд» (Спок-семейство). Авто-подкачка пакетов/баннеров, 3 режима и связь с БД МФО.
 """
 import sys
 import time
@@ -20,7 +20,7 @@ except ImportError:
     HAS_SPOCK_CORE = False
 
 from crossword_engine.spont_repo import get_round_cards, count_unseen, has_language_pack
-from crossword_engine.pack_loader import sync_packs_background
+from crossword_engine.pack_loader import sync_packs_background, load_cached_ads
 from crossword_engine.blind_logic import BlindCrosswordSession
 from crossword_engine.ortho_poll import build_ortho_pool, OrthoPollSession
 from crossword_engine.sound_fx import play_fx
@@ -34,6 +34,7 @@ def main(page: ft.Page):
     page.horizontal_alignment = ft.CrossAxisAlignment.CENTER
     page.vertical_alignment = ft.MainAxisAlignment.CENTER
     page.padding = 6
+    CW_STATE["remote_ads"] = load_cached_ads()
 
     if HAS_SPOCK_CORE:
         db_path = str(SHARED_CORE / "spock_cabinet.db") if SHARED_CORE.exists() else "spock_cabinet.db"
@@ -53,7 +54,11 @@ def main(page: ft.Page):
         return BlindCrosswordSession(get_round_cards(CW_STATE["lang"], CW_STATE["slang_key"], 4, CW_STATE["selected_topics"], CW_STATE["seen_ids"]))
 
     session_holder = {"s": _new_session()}
-    sync_packs_background(topics=CW_STATE["selected_topics"], lang=CW_STATE["lang"])
+
+    def _apply_remote_ads(ads_list):
+        CW_STATE["remote_ads"] = ads_list
+
+    sync_packs_background(topics=CW_STATE["selected_topics"], lang=CW_STATE["lang"], on_ads=_apply_remote_ads)
 
     def _credit_mfo(earned: float):
         if earned > 0:
@@ -83,7 +88,7 @@ def main(page: ft.Page):
             CW_STATE["seen_ids"].add(cur_id)
         CW_STATE.update({"edit_mode": direction in ("UP", "DOWN"), "feedback_key": msg_key, "feedback_kw": msg_kw, "feedback_ok": ok})
         if count_unseen(CW_STATE["selected_topics"], CW_STATE["seen_ids"]) < 4:
-            sync_packs_background(topics=CW_STATE["selected_topics"], lang=CW_STATE["lang"])
+            sync_packs_background(topics=CW_STATE["selected_topics"], lang=CW_STATE["lang"], on_ads=_apply_remote_ads)
         if s.is_finished:
             _credit_mfo(s.get_summary()["earned_mfo"])
         render()
@@ -116,7 +121,7 @@ def main(page: ft.Page):
         new_lang = order[(order.index(CW_STATE["lang"]) + 1) % len(order)]
         CW_STATE["lang"] = new_lang
         if not has_language_pack(new_lang):
-            sync_packs_background(topics=CW_STATE["selected_topics"], lang=new_lang, on_updated=start_new_round)
+            sync_packs_background(topics=CW_STATE["selected_topics"], lang=new_lang, on_updated=start_new_round, on_ads=_apply_remote_ads)
         start_new_round()
 
     def render():
