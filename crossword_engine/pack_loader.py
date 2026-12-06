@@ -10,7 +10,7 @@ from typing import List, Dict
 
 PACKS_DIR = Path(__file__).resolve().parent.parent / "packs"
 ADS_CACHE_FILE = PACKS_DIR / ".ads_cache.json"
-REMOTE_MANIFEST_URL = "https://coperpetuum.ru"
+REMOTE_MANIFEST_URL = "https://coperpetuum.ru/spock/manifest.json"
 
 def _unpack_pack(raw: dict, registry: Dict[str, Dict]):
     if raw.get("v") != 2:
