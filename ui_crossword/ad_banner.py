@@ -12,13 +12,13 @@ HOUSE_ADS = [
     {
         "tag_key": "oasis",
         "text_key": "promo_mb",
-        "url": "https://coperp.ru",
+        "url": "https://coperpetuum.ru",
         "is_external": False,
     },
     {
         "tag_key": "oasis_pack",
         "text_key": "promo_lang",
-        "url": "https://coperp.ru",
+        "url": "https://coperpetuum.ru",
         "is_external": False,
     },
     {
@@ -29,13 +29,11 @@ HOUSE_ADS = [
     },
 ]
 
-
 def _pick_active_ad() -> dict:
     remote_ads = CW_STATE.get("remote_ads")
     pool = remote_ads if isinstance(remote_ads, list) and remote_ads else HOUSE_ADS
     idx = int(time.time() // 25) % len(pool)
     return pool[idx]
-
 
 def build_ad_banner(lang: str, on_spend_mfo) -> ft.Container:
     if time.time() < CW_STATE.get("ad_muted_until", 0):
@@ -43,7 +41,7 @@ def build_ad_banner(lang: str, on_spend_mfo) -> ft.Container:
 
     ad = _pick_active_ad()
     uid = CW_STATE.get("user_id", "u_local")
-    base_url = ad.get("url", "https://coperp.ru")
+    base_url = ad.get("url", "https://coperpetuum.ru")
     sep = "&" if "?" in base_url else "?"
     target_url = f"{base_url}{sep}uid={uid}"
 

@@ -18,7 +18,7 @@ DEFAULT_ADS = [
     {
         "tag": "ОАЗИС",
         "text": "МузБокс: удвой свои МФО по единому ключу!",
-        "url": "https://coperp.ru",
+        "url": "https://coperpetuum.ru",
         "is_external": False,
     },
     {
