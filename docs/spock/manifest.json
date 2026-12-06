@@ -1,0 +1,166 @@
+{
+  "v": 2,
+  "updated": "2026-12-06",
+  "portal": "https://coperpetuum.ru",
+  "total_packs": 18,
+  "packs": [
+    {
+      "pack": "cinema_v2_en",
+      "topic": "cinema",
+      "lang": "en",
+      "count": 20,
+      "file": "cinema_v2_en.json",
+      "url": "https://coperpetuum.ru/spock/packs/cinema_v2_en.json"
+    },
+    {
+      "pack": "cinema_v2_it",
+      "topic": "cinema",
+      "lang": "it",
+      "count": 20,
+      "file": "cinema_v2_it.json",
+      "url": "https://coperpetuum.ru/spock/packs/cinema_v2_it.json"
+    },
+    {
+      "pack": "cinema_v2_ru",
+      "topic": "cinema",
+      "lang": "ru",
+      "count": 20,
+      "file": "cinema_v2_ru.json",
+      "url": "https://coperpetuum.ru/spock/packs/cinema_v2_ru.json"
+    },
+    {
+      "pack": "culture_v2_en",
+      "topic": "culture",
+      "lang": "en",
+      "count": 20,
+      "file": "culture_v2_en.json",
+      "url": "https://coperpetuum.ru/spock/packs/culture_v2_en.json"
+    },
+    {
+      "pack": "culture_v2_it",
+      "topic": "culture",
+      "lang": "it",
+      "count": 20,
+      "file": "culture_v2_it.json",
+      "url": "https://coperpetuum.ru/spock/packs/culture_v2_it.json"
+    },
+    {
+      "pack": "culture_v2_ru",
+      "topic": "culture",
+      "lang": "ru",
+      "count": 20,
+      "file": "culture_v2_ru.json",
+      "url": "https://coperpetuum.ru/spock/packs/culture_v2_ru.json"
+    },
+    {
+      "pack": "economy_v2_en",
+      "topic": "economy",
+      "lang": "en",
+      "count": 20,
+      "file": "economy_v2_en.json",
+      "url": "https://coperpetuum.ru/spock/packs/economy_v2_en.json"
+    },
+    {
+      "pack": "economy_v2_it",
+      "topic": "economy",
+      "lang": "it",
+      "count": 20,
+      "file": "economy_v2_it.json",
+      "url": "https://coperpetuum.ru/spock/packs/economy_v2_it.json"
+    },
+    {
+      "pack": "economy_v2_ru",
+      "topic": "economy",
+      "lang": "ru",
+      "count": 20,
+      "file": "economy_v2_ru.json",
+      "url": "https://coperpetuum.ru/spock/packs/economy_v2_ru.json"
+    },
+    {
+      "pack": "politics_v2_en",
+      "topic": "politics",
+      "lang": "en",
+      "count": 20,
+      "file": "politics_v2_en.json",
+      "url": "https://coperpetuum.ru/spock/packs/politics_v2_en.json"
+    },
+    {
+      "pack": "politics_v2_it",
+      "topic": "politics",
+      "lang": "it",
+      "count": 20,
+      "file": "politics_v2_it.json",
+      "url": "https://coperpetuum.ru/spock/packs/politics_v2_it.json"
+    },
+    {
+      "pack": "politics_v2_ru",
+      "topic": "politics",
+      "lang": "ru",
+      "count": 20,
+      "file": "politics_v2_ru.json",
+      "url": "https://coperpetuum.ru/spock/packs/politics_v2_ru.json"
+    },
+    {
+      "pack": "science_v2_en",
+      "topic": "science",
+      "lang": "en",
+      "count": 20,
+      "file": "science_v2_en.json",
+      "url": "https://coperpetuum.ru/spock/packs/science_v2_en.json"
+    },
+    {
+      "pack": "science_v2_it",
+      "topic": "science",
+      "lang": "it",
+      "count": 20,
+      "file": "science_v2_it.json",
+      "url": "https://coperpetuum.ru/spock/packs/science_v2_it.json"
+    },
+    {
+      "pack": "science_v2_ru",
+      "topic": "science",
+      "lang": "ru",
+      "count": 20,
+      "file": "science_v2_ru.json",
+      "url": "https://coperpetuum.ru/spock/packs/science_v2_ru.json"
+    },
+    {
+      "pack": "sport_v2_en",
+      "topic": "sport",
+      "lang": "en",
+      "count": 20,
+      "file": "sport_v2_en.json",
+      "url": "https://coperpetuum.ru/spock/packs/sport_v2_en.json"
+    },
+    {
+      "pack": "sport_v2_it",
+      "topic": "sport",
+      "lang": "it",
+      "count": 20,
+      "file": "sport_v2_it.json",
+      "url": "https://coperpetuum.ru/spock/packs/sport_v2_it.json"
+    },
+    {
+      "pack": "sport_v2_ru",
+      "topic": "sport",
+      "lang": "ru",
+      "count": 20,
+      "file": "sport_v2_ru.json",
+      "url": "https://coperpetuum.ru/spock/packs/sport_v2_ru.json"
+    }
+  ],
+  "ads": [
+    {
+      "tag": "ОАЗИС",
+      "text": "МузБокс: удвой свои МФО по единому ключу!",
+      "url": "https://coperp.ru",
+      "is_external": false
+    },
+    {
+      "tag": "ПДК",
+      "text": "Co-Perpetuum: Симулятор дисциплины и соэволюции с ИИ",
+      "url": "https://coperpetuum.ru",
+      "is_external": false
+    }
+  ]
+}
