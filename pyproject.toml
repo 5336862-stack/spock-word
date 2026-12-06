@@ -1,0 +1,16 @@
+[project]
+name = "spock-word"
+version = "1.5.0"
+description = "Spock-Word — Co-Perpetuum"
+requires-python = ">=3.10"
+dependencies = [
+    "flet>=0.25.0",
+]
+
+[tool.flet]
+org = "ru.coperpetuum"
+product = "Spock-Word"
+company = "Co-Perpetuum"
+
+[tool.flet.app]
+path = "."
