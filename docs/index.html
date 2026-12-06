@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Co-Perpetuum — Оазис соэволюции с ИИ</title>
+  <style>
+    :root { --bg:#0d131a; --card:#151f2b; --accent:#10b981; --gold:#f59e0b; --text:#e2e8f0; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
+    body { background:var(--bg); color:var(--text); line-height:1.55; padding:16px; }
+    .wrap { max-width:960px; margin:0 auto; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:12px 0 20px; border-bottom:1px solid #243242; }
+    .logo { font-size:1.25rem; font-weight:800; color:var(--accent); }
+    select, input { background:#0f172a; color:var(--text); border:1px solid #334155; border-radius:8px; padding:6px 10px; }
+    .hero { padding:28px 0 20px; }
+    h1 { font-size:1.85rem; margin-bottom:10px; }
+    .sub { color:var(--muted); max-width:720px; }
+    .passport { display:none; margin-top:14px; padding:10px 14px; background:#1e293b; border-left:4px solid var(--gold); border-radius:8px; font-size:.9rem; }
+    h2 { font-size:1.3rem; margin:26px 0 14px; color:var(--accent); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+    .card { background:var(--card); border:1px solid #243242; border-radius:14px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; }
+    .tag { display:inline-block; font-size:.75rem; font-weight:700; color:var(--gold); border:1px solid var(--gold); border-radius:6px; padding:2px 8px; margin-bottom:8px; width:fit-content; }
+    .card h3 { font-size:1.15rem; margin-bottom:6px; }
+    .card p { color:var(--muted); font-size:.92rem; margin-bottom:14px; }
+    .btn { display:inline-block; text-align:center; background:var(--accent); color:#052e16; font-weight:700; text-decoration:none; padding:9px 14px; border-radius:9px; font-size:.9rem; }
+    .btn.alt { background:#334155; color:var(--text); }
+    .calc { background:var(--card); border:1px solid #243242; border-radius:14px; padding:20px; margin-top:10px; }
+    .calc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin:14px 0; }
+    .calc label { display:block; font-size:.82rem; color:var(--muted); margin-bottom:4px; }
+    .calc input { width:100%; font-size:1rem; font-weight:700; }
+    .res { display:flex; gap:20px; flex-wrap:wrap; padding-top:12px; border-top:1px solid #243242; }
+    .res div span { display:block; font-size:.8rem; color:var(--muted); }
+    .res div strong { font-size:1.35rem; color:var(--gold); }
+    footer { margin-top:34px; padding-top:16px; border-top:1px solid #243242; color:var(--muted); font-size:.85rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🌱 Co-Perpetuum • <span data-i18n="oasis">Оазис</span></div>
+    <select id="langSel" aria-label="Language"><option value="ru">🌐 RU</option><option value="en">🌐 EN</option><option value="it">🌐 IT</option></select>
+  </header>
+  <section class="hero">
+    <h1 data-i18n="h1">Оазис регулярного творчества и соэволюции с ИИ</h1>
+    <p class="sub" data-i18n="sub">Единая экосистема приложений с общим кошельком МФО и ключом восстановления: тренируйте интеллект, создавайте музыку и побеждайте прокрастинацию.</p>
+    <div id="passportBox" class="passport"></div>
+  </section>
+  <h2 data-i18n="apps_title">1. Витрина семейства Оазис</h2>
+  <section class="grid">
+    <article class="card"><div><span class="tag">v1.3 • RU / EN / IT</span><h3>🧩 <span data-i18n="cw_t">Спок-Ворд</span></h3><p data-i18n="cw_d">Интеллектуальная игра на 360 карточек: ловите галлюцинации ИИ, угадывайте термины «Наизнанку» и проверяйте орфографию в «Спок-опросе».</p></div><a class="btn" href="https://github.com" target="_blank" data-i18n="cw_btn">Скачать / GitHub</a></article>
+    <article class="card"><div><span class="tag">AI AUDIO LAB</span><h3>🎵 <span data-i18n="mb_t">МузБокс</span></h3><p data-i18n="mb_d">Генеративная музыкальная студия семейства. Тратьте накопленные в Спок-Ворде МФО по единому 6-словному ключу восстановления.</p></div><a class="btn alt" href="#calc" data-i18n="mb_btn">Единый кошелёк МФО</a></article>
+    <article class="card"><div><span class="tag">ПДК • CALCULUS</span><h3>🌱 <span data-i18n="pdk_t">Постоянно Действующий Конкурс</span></h3><p data-i18n="pdk_d">Пространство творческой дисциплины: залог за регулярность шагов, прозрачная математика возврата и объективная оценка ИИ.</p></div><a class="btn alt" href="#calc" data-i18n="pdk_btn">Открыть симулятор ↓</a></article>
+  </section>
+  <h2 id="calc" data-i18n="calc_t">2. Симулятор Дисциплины (Calculus)</h2>
+  <section class="calc">
+    <p class="sub" data-i18n="calc_d">Внесите залог как доказательство серьёзности намерений. Возврат за каждый шаг зависит от вашей регулярности:</p>
+    <div class="calc-grid">
+      <div><label data-i18n="lbl_dep">Ваш залог ($)</label><input id="dep" type="number" min="50" value="200" /></div>
+      <div><label data-i18n="lbl_steps">Кол-во шагов</label><input id="steps" type="number" min="5" max="30" value="15" /></div>
+      <div><label data-i18n="lbl_idx">Индекс дисциплины (0.1 – 1.0)</label><input id="idx" type="number" min="0.1" max="1.0" step="0.05" value="1.0" /></div>
+    </div>
+    <div class="res">
+      <div><span data-i18n="res_step">Возврат за 1 шаг:</span><strong id="outStep">$13.33</strong></div>
+      <div><span data-i18n="res_tot">Итоговый возврат за цикл:</span><strong id="outTot">$200.00</strong></div>
+    </div>
+  </section>
+  <footer><span>© 2026–2027 Co-Perpetuum (coperpetuum.ru / coperp.ru)</span><span>author@coperpetuum.ru</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
