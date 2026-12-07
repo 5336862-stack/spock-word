@@ -22,8 +22,10 @@
     .tag { display:inline-block; font-size:.75rem; font-weight:700; color:var(--gold); border:1px solid var(--gold); border-radius:6px; padding:2px 8px; margin-bottom:8px; width:fit-content; }
     .card h3 { font-size:1.15rem; margin-bottom:6px; }
     .card p { color:var(--muted); font-size:.92rem; margin-bottom:14px; }
+    .dl-group { display:flex; flex-direction:column; gap:7px; }
     .btn { display:inline-block; text-align:center; background:var(--accent); color:#052e16; font-weight:700; text-decoration:none; padding:9px 14px; border-radius:9px; font-size:.9rem; }
     .btn.alt { background:#334155; color:var(--text); }
+    .sub-link { text-align:center; font-size:.78rem; color:var(--muted); text-decoration:none; margin-top:2px; }
     .calc { background:var(--card); border:1px solid #243242; border-radius:14px; padding:20px; margin-top:10px; }
     .calc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin:14px 0; }
     .calc label { display:block; font-size:.82rem; color:var(--muted); margin-bottom:4px; }
@@ -47,7 +49,7 @@
   </section>
   <h2 data-i18n="apps_title">1. Витрина семейства Оазис</h2>
   <section class="grid">
-    <article class="card"><div><span class="tag">v1.3 • RU / EN / IT</span><h3>🧩 <span data-i18n="cw_t">Спок-Ворд</span></h3><p data-i18n="cw_d">Интеллектуальная игра на 360 карточек: ловите галлюцинации ИИ, угадывайте термины «Наизнанку» и проверяйте орфографию в «Спок-опросе».</p></div><a class="btn" href="https://github.com/5336862-stack/spock-word" target="_blank" data-i18n="cw_btn">Скачать / GitHub</a></article>
+    <article class="card"><div><span class="tag">v1.5 • RU / EN / IT</span><h3>🧩 <span data-i18n="cw_t">Спок-Ворд</span></h3><p data-i18n="cw_d">Интеллектуальная игра на 360 карточек: ловите галлюцинации ИИ, угадывайте термины «Наизнанку» и проверяйте орфографию в «Спок-опросе».</p></div><div class="dl-group"><a id="btnApk" class="btn" href="https://github.com" data-i18n="cw_apk">📱 Скачать для Android (APK)</a><a id="btnWin" class="btn alt" href="https://github.com" data-i18n="cw_win">💻 Скачать для Windows (ZIP)</a><a class="sub-link" href="https://github.com" target="_blank" data-i18n="cw_rel">Все файлы релиза v1.5 ↗</a></div></article>
     <article class="card"><div><span class="tag">AI AUDIO LAB</span><h3>🎵 <span data-i18n="mb_t">МузБокс</span></h3><p data-i18n="mb_d">Генеративная музыкальная студия семейства. Тратьте накопленные в Спок-Ворде МФО по единому 6-словному ключу восстановления.</p></div><a class="btn alt" href="#calc" data-i18n="mb_btn">Единый кошелёк МФО</a></article>
     <article class="card"><div><span class="tag">ПДК • CALCULUS</span><h3>🌱 <span data-i18n="pdk_t">Постоянно Действующий Конкурс</span></h3><p data-i18n="pdk_d">Пространство творческой дисциплины: залог за регулярность шагов, прозрачная математика возврата и объективная оценка ИИ.</p></div><a class="btn alt" href="#calc" data-i18n="pdk_btn">Открыть симулятор ↓</a></article>
   </section>
