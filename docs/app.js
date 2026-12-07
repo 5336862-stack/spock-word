@@ -10,10 +10,12 @@ const setLang = (l) => {
 };
 document.getElementById("langSel").addEventListener("change", e => setLang(e.target.value));
 
-if (!/Android/i.test(navigator.userAgent)) {
-  const bApk = document.getElementById("btnApk"), bWin = document.getElementById("btnWin");
-  if (bApk && bWin) { bApk.classList.add("alt"); bWin.classList.remove("alt"); }
-}
+const REL = "https://github.com";
+const bApk = document.getElementById("btnApk"), bWin = document.getElementById("btnWin"), bRel = document.querySelector(".sub-link");
+if (bApk) bApk.href = `${REL}/download/spock-word.apk`;
+if (bWin) bWin.href = `${REL}/download/spock-word-windows.zip`;
+if (bRel) bRel.href = REL;
+if (!/Android/i.test(navigator.userAgent) && bApk && bWin) { bApk.classList.add("alt"); bWin.classList.remove("alt"); }
 
 const recalc = () => {
   const dep = Math.max(0, +document.getElementById("dep").value || 0);

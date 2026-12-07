@@ -25,9 +25,11 @@ jobs:
           - os: apk
             runner: ubuntu-latest
             target: apk
+            extra_args: --arch arm64-v8a
           - os: windows
             runner: windows-latest
             target: windows
+            extra_args: ""
     steps:
       - uses: actions/checkout@v4
       - name: Prepare entrypoint
@@ -36,11 +38,13 @@ jobs:
           cp run_crossword.py main.py
           mkdir -p assets
           cp -r packs assets/packs
+          rm -rf docs .flet tools_*.py apply.py
       - name: Build Flet App
         id: build
         uses: flet-dev/flet-build-action@v1
         with:
           target: ${{ matrix.target }}
+          args: ${{ matrix.extra_args }}
       - name: Rename artifact
         shell: bash
         run: |
