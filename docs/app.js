@@ -10,7 +10,7 @@ const setLang = (l) => {
 };
 document.getElementById("langSel").addEventListener("change", e => setLang(e.target.value));
 
-const REL = "https://github.com";
+const REL = ["https://github.com", "5336862-stack", "spock-word", "releases", "latest"].join("/");
 const bApk = document.getElementById("btnApk"), bWin = document.getElementById("btnWin"), bRel = document.querySelector(".sub-link");
 if (bApk) bApk.href = `${REL}/download/spock-word.apk`;
 if (bWin) bWin.href = `${REL}/download/spock-word-windows.zip`;
