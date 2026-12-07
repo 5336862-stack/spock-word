@@ -6,10 +6,11 @@ import time
 import flet as ft
 from ui_crossword.state import CW_STATE
 from ui_crossword.i18n_cw import tr
+from ui_crossword.board_modes import _font_mult
 
 
 def build_ortho_board(session, t_cfg: dict, lang: str, on_toggle_idx, on_submit, on_restart) -> ft.Column:
-    scale = CW_STATE["font_scale"]
+    scale = _font_mult()
     is_mob = CW_STATE["is_mobile"]
     elapsed = round(time.time() - session.start_time, 1)
     timer_str = f" • ⏱️{elapsed}s" if CW_STATE["show_timer"] else ""

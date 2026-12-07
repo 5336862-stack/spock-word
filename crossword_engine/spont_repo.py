@@ -1,6 +1,6 @@
 """
 Модуль: crossword_engine/spont_repo.py
-Назначение: Единый репозиторий понятий (формат v2), авто-подсчёт длины слов, страховка языка и фильтр повторов.
+Назначение: Единый репозиторий понятий (формат v2), страховка языка и фильтр повторов.
 """
 import random
 from typing import List, Dict, Set
@@ -73,13 +73,12 @@ def get_round_cards(lang: str = "ru", style: str = "mocking", count: int = 4, to
     for it in chosen:
         words_map = it.get("word", {})
         eff_lang = lang if lang in words_map else ("ru" if "ru" in words_map else next(iter(words_map)))
-        let_lbl = LETTERS_WORD.get(eff_lang, "letters")
         lang_tag = "" if eff_lang == lang else f" [{eff_lang.upper()}]"
         clue_pack = it["clues"].get(style) or next(iter(it["clues"].values()), {})
 
         result.append({
             "id": it["id"],
-            "dir": f"{len(words_map[eff_lang])} {let_lbl} • {topics_map.get(it.get('topic', ''), '')}{lang_tag}",
+            "dir": f"• {topics_map.get(it.get('topic', ''), '')}{lang_tag}",
             "word": words_map[eff_lang],
             "ai_guess": it["ai_guess"].get(eff_lang, words_map[eff_lang]),
             "clue": clue_pack.get(eff_lang, ""),

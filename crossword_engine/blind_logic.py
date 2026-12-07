@@ -1,6 +1,6 @@
 """
 Модуль: crossword_engine/blind_logic.py
-Назначение: Движок «Спок-ворд»: свайпы (классика и «Наизнанку»), правка клеток, скрытый таймер и расчёт МФО.
+Назначение: Движок «Спок-ворд»: оценка ответа в 1 шаг («Определение» и «Термин»), таймер и расчёт МФО.
 """
 import time
 from typing import List, Dict, Tuple
@@ -28,8 +28,8 @@ class BlindCrosswordSession:
     def current_card(self) -> Dict:
         return self.cards[self.index] if not self.is_finished else {}
 
-    def swipe(self, direction: str) -> Tuple[bool, str, Dict]:
-        """Возвращает (успех, ключ_сообщения, параметры_форматирования)."""
+    def eval_choice(self, direction: str) -> Tuple[bool, str, Dict]:
+        """Оценивает ответ в 1 шаг без сдвига карточки (для визуальной подсветки)."""
         if self.is_finished:
             return True, "", {}
 
@@ -37,9 +37,7 @@ class BlindCrosswordSession:
 
         if direction in ("INV_LEFT", "INV_RIGHT"):
             right_is_true = (self.index % 2 == 1)
-            picked_right = (direction == "INV_RIGHT")
-            is_correct = (picked_right == right_is_true)
-            self._advance()
+            is_correct = ((direction == "INV_RIGHT") == right_is_true)
             if is_correct:
                 self.score += 1
                 self.correct_hits += 1
@@ -48,38 +46,27 @@ class BlindCrosswordSession:
             return False, "msg_inv_fail", {}
 
         is_ai_right = (self.current_ai_word == item["word"])
+        self.current_ai_word = item["word"]
 
         if direction == "RIGHT":
             if is_ai_right:
                 self.score += 1
                 self.correct_hits += 1
-                self._advance()
                 return True, "msg_hit", {}
             self.score -= 1
-            self._advance()
             return False, "msg_ai_err", {"word": item["word"]}
 
         if direction == "LEFT":
             if not is_ai_right:
                 self.score += 1
                 self.correct_hits += 1
-                self.current_ai_word = item["word"]
                 return True, "msg_caught", {}
             self.score -= 1
             return False, "msg_wrong_rej", {}
 
-        if direction in ("UP", "DOWN"):
-            self.score -= 1
-            return False, "msg_edit", {}
-
         return False, "", {}
 
-    def apply_cell_edit(self, new_word: str):
-        clean = new_word.strip().upper()
-        if clean:
-            self.current_ai_word = clean
-
-    def _advance(self):
+    def advance_next(self):
         self.index += 1
         self._load_current()
 
