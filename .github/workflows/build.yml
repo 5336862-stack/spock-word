@@ -25,19 +25,16 @@ jobs:
           - os: apk
             runner: ubuntu-latest
             target: apk
-            cmd: flet build apk --flutter-build-args=--split-per-abi
+            cmd: flet build apk --yes --flutter-build-args=--split-per-abi
           - os: windows
             runner: windows-latest
             target: windows
-            cmd: flet build windows
+            cmd: flet build windows --yes
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: 'stable'
       - name: Install Flet
         run: pip install "flet>=0.25.0"
       - name: Prepare entrypoint
