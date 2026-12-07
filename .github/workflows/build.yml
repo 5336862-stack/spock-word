@@ -25,11 +25,21 @@ jobs:
           - os: apk
             runner: ubuntu-latest
             target: apk
+            cmd: flet build apk --split-per-abi
           - os: windows
             runner: windows-latest
             target: windows
+            cmd: flet build windows
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+      - name: Install Flet
+        run: pip install "flet>=0.25.0"
       - name: Prepare entrypoint
         shell: bash
         run: |
@@ -38,17 +48,15 @@ jobs:
           cp -r packs assets/packs
           rm -rf docs .flet tools_*.py apply.py
       - name: Build Flet App
-        id: build
-        uses: flet-dev/flet-build-action@v1
-        with:
-          target: ${{ matrix.target }}
+        shell: bash
+        run: ${{ matrix.cmd }}
       - name: Rename artifact
         shell: bash
         run: |
           mkdir -p dist
           if [ "${{ matrix.target }}" = "apk" ]; then
             ls -lh build/apk/
-            cp build/apk/*arm64-v8a*.apk dist/spock-word.apk || cp build/apk/*.apk dist/spock-word.apk
+            cp build/apk/*arm64-v8a*.apk dist/spock-word.apk
           else
             cd build/windows && 7z a ../../dist/spock-word-windows.zip *
           fi
