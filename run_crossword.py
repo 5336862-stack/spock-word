@@ -37,7 +37,6 @@ from ui_crossword.view_game import build_crossword_screen
 def main(page: ft.Page):
     page.horizontal_alignment = ft.CrossAxisAlignment.CENTER
     page.vertical_alignment = ft.MainAxisAlignment.CENTER
-    page.padding = 6
     CW_STATE["remote_ads"] = load_cached_ads()
 
     if HAS_SPOCK_CORE:
@@ -58,11 +57,7 @@ def main(page: ft.Page):
         return BlindCrosswordSession(get_round_cards(CW_STATE["lang"], CW_STATE["slang_key"], 4, CW_STATE["selected_topics"], CW_STATE["seen_ids"]))
 
     session_holder = {"s": _new_session()}
-
-    def _apply_remote_ads(ads_list):
-        CW_STATE["remote_ads"] = ads_list
-
-    sync_packs_background(topics=CW_STATE["selected_topics"], lang=CW_STATE["lang"], on_ads=_apply_remote_ads)
+    sync_packs_background(topics=CW_STATE["selected_topics"], lang=CW_STATE["lang"], on_ads=lambda a: CW_STATE.update({"remote_ads": a}))
 
     def _credit_mfo(earned: float):
         if earned > 0:
@@ -92,7 +87,7 @@ def main(page: ft.Page):
             CW_STATE["seen_ids"].add(cur_id)
         CW_STATE.update({"edit_mode": direction in ("UP", "DOWN"), "feedback_key": msg_key, "feedback_kw": msg_kw, "feedback_ok": ok})
         if count_unseen(CW_STATE["selected_topics"], CW_STATE["seen_ids"]) < 4:
-            sync_packs_background(topics=CW_STATE["selected_topics"], lang=CW_STATE["lang"], on_ads=_apply_remote_ads)
+            sync_packs_background(topics=CW_STATE["selected_topics"], lang=CW_STATE["lang"], on_ads=lambda a: CW_STATE.update({"remote_ads": a}))
         if s.is_finished:
             _credit_mfo(s.get_summary()["earned_mfo"])
         render()
@@ -125,36 +120,33 @@ def main(page: ft.Page):
         new_lang = order[(order.index(CW_STATE["lang"]) + 1) % len(order)]
         CW_STATE["lang"] = new_lang
         if not has_language_pack(new_lang):
-            sync_packs_background(topics=CW_STATE["selected_topics"], lang=new_lang, on_updated=start_new_round, on_ads=_apply_remote_ads)
+            sync_packs_background(topics=CW_STATE["selected_topics"], lang=new_lang, on_updated=start_new_round, on_ads=lambda a: CW_STATE.update({"remote_ads": a}))
         start_new_round()
 
     def render():
         page.controls.clear()
-        real_narrow = bool(page.width and page.width < 600)
+        is_native_mob = page.platform in (ft.PagePlatform.ANDROID, ft.PagePlatform.IOS)
+        real_narrow = is_native_mob or bool(page.width and page.width < 600)
         if real_narrow:
             CW_STATE["is_mobile"] = True
         is_mob = CW_STATE["is_mobile"]
         t_cfg = THEMES_GALLERY.get(CW_STATE["theme_key"], THEMES_GALLERY["color"])
-        page.title, page.theme_mode, page.bgcolor = tr(CW_STATE["lang"], "win_title"), t_cfg["mode"], t_cfg["page_bg"]
+        page.padding = 0 if real_narrow else 6
+        page.title, page.theme_mode = tr(CW_STATE["lang"], "win_title"), t_cfg["mode"]
+        page.bgcolor = t_cfg["frame_bg"] if real_narrow else t_cfg["page_bg"]
 
         body = build_crossword_screen(
-            session=session_holder["s"], on_swipe=handle_swipe, on_save_cells=handle_save_cells,
+            page=page, session=session_holder["s"], on_swipe=handle_swipe, on_save_cells=handle_save_cells,
             on_ortho_toggle=handle_ortho_toggle, on_ortho_submit=handle_ortho_submit,
             on_spend_mfo=handle_spend_mfo, on_restart=start_new_round, on_cycle_lang=cycle_lang,
             on_toggle_sound=toggle_sound, on_open_settings=lambda: open_settings_matryoshka(page, start_new_round),
             on_open_lk=lambda: open_passport_dialog(page, id_store, render),
             on_open_mail=lambda: open_author_envelope(page, lambda _: page.show_dialog(ft.SnackBar(content=ft.Text("✉️ OK", size=12), bgcolor=ft.Colors.GREEN_800))),
         )
-        frame = ft.Container(
-            content=body, width=None if real_narrow else (375 if is_mob else 880),
-            height=None if real_narrow else (700 if is_mob else 560), expand=real_narrow,
-            padding=10 if real_narrow else 16, bgcolor=t_cfg["frame_bg"],
-            border_radius=16 if real_narrow else (26 if is_mob else 16),
-            border=ft.Border.all(2 if is_mob else 1, t_cfg["accent"]),
-        )
         if real_narrow:
-            page.add(frame)
+            page.add(ft.SafeArea(content=ft.Container(content=body, expand=True, padding=ft.Padding.symmetric(horizontal=10, vertical=6), bgcolor=t_cfg["frame_bg"]), expand=True))
         else:
+            frame = ft.Container(content=body, width=375 if is_mob else 880, height=700 if is_mob else 560, padding=16, bgcolor=t_cfg["frame_bg"], border_radius=26 if is_mob else 16, border=ft.Border.all(2 if is_mob else 1, t_cfg["accent"]))
             side_toggle = ft.IconButton(icon=ft.Icons.DESKTOP_WINDOWS if is_mob else ft.Icons.SMARTPHONE, bgcolor=t_cfg["frame_bg"], on_click=lambda _: (CW_STATE.update({"is_mobile": not is_mob}), render()))
             page.add(ft.Row([frame, side_toggle], alignment=ft.MainAxisAlignment.CENTER, vertical_alignment=ft.CrossAxisAlignment.START, spacing=6))
         page.update()
