@@ -25,11 +25,9 @@ jobs:
           - os: apk
             runner: ubuntu-latest
             target: apk
-            extra_args: --split-per-abi
           - os: windows
             runner: windows-latest
             target: windows
-            extra_args: ""
     steps:
       - uses: actions/checkout@v4
       - name: Prepare entrypoint
@@ -44,12 +42,12 @@ jobs:
         uses: flet-dev/flet-build-action@v1
         with:
           target: ${{ matrix.target }}
-          args: ${{ matrix.extra_args }}
       - name: Rename artifact
         shell: bash
         run: |
           mkdir -p dist
           if [ "${{ matrix.target }}" = "apk" ]; then
+            ls -lh build/apk/
             cp build/apk/*arm64-v8a*.apk dist/spock-word.apk || cp build/apk/*.apk dist/spock-word.apk
           else
             cd build/windows && 7z a ../../dist/spock-word-windows.zip *

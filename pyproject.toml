@@ -14,3 +14,6 @@ company = "Co-Perpetuum"
 
 [tool.flet.app]
 path = "."
+
+[tool.flet.android]
+split_per_abi = true
