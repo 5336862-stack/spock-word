@@ -1,8 +1,7 @@
 """
 Модуль: ui_crossword/board_modes.py
-Назначение: Отрисовка режимов («Определение», «Термин» и Финиш раунда) с расширенным масштабом шрифта до 1.85x.
+Назначение: Отрисовка режимов («Определение», «Термин» и Финиш раунда) с чистой мета-строкой «Стиль | #2/4 | Тема».
 """
-import time
 import flet as ft
 from ui_crossword.state import CW_STATE
 from ui_crossword.i18n_cw import tr
@@ -21,7 +20,6 @@ def build_round_finished(session, t_cfg: dict, lang: str, on_restart) -> ft.Cont
             ft.Text(f"🏆 {tr(lang, 'round_done')}", size=int(18 * mult), weight=ft.FontWeight.BOLD, color=t_cfg["accent"]),
             ft.Text(tr(lang, "round_stat", score=sm["score"], hits=sm["correct_hits"], total=sm["total"]), size=int(14 * mult), color=t_cfg["text_fg"]),
             ft.Text(tr(lang, "round_mfo", mfo=sm["earned_mfo"]), size=int(15 * mult), weight=ft.FontWeight.BOLD, color=ft.Colors.GREEN_600),
-            ft.Text(tr(lang, "timer_log", sec=sm["elapsed_sec"]), size=int(12 * mult), color=t_cfg["muted_fg"]),
             ft.Button(content=ft.Text(f"🔄 {tr(lang, 'new_round')}", size=int(14 * mult), color=ft.Colors.WHITE), bgcolor=ft.Colors.GREEN_700, on_click=lambda _: on_restart()),
         ], horizontal_alignment=ft.CrossAxisAlignment.CENTER, spacing=8),
         padding=16, bgcolor=t_cfg["card_bg"], border_radius=12,
@@ -33,15 +31,15 @@ def build_active_board(page: ft.Page, session, t_cfg: dict, lang: str, on_swipe)
     is_inv = (CW_STATE.get("game_mode") == "inverted")
     slang_lbl = SLANG_STYLES.get(CW_STATE["slang_key"], {}).get(lang, "")
     item = session.current_card
-    locked = CW_STATE.get("step_lock")
-    step_ok = CW_STATE.get("step_ok")
+    locked, step_ok = CW_STATE.get("step_lock"), CW_STATE.get("step_ok")
 
-    elapsed = round(time.time() - session.start_time, 1)
-    timer_str = f" • ⏱️{elapsed}s" if CW_STATE["show_timer"] else ""
-    mode_tag = tr(lang, "mode_inverted") if is_inv else slang_lbl
+    step_badge = f"#{session.index + 1}/{len(session.cards)}"
+    topic_clean = item["dir"].lstrip("• ").strip()
+
     meta_line = ft.Row([
-        ft.Text(f"{tr(lang, 'score')}: {session.score}{timer_str}", size=int(12 * mult), weight=ft.FontWeight.BOLD, color=t_cfg["accent"]),
-        ft.Text(f"[{mode_tag}] {item['dir']}", size=int(11 * mult), color=t_cfg["muted_fg"]),
+        ft.Text(slang_lbl, size=int(11 * mult), weight=ft.FontWeight.W_600, color=t_cfg["muted_fg"]),
+        ft.Text(step_badge, size=int(12 * mult), weight=ft.FontWeight.BOLD, color=t_cfg["accent"]),
+        ft.Text(topic_clean, size=int(11 * mult), weight=ft.FontWeight.W_600, color=t_cfg["muted_fg"]),
     ], alignment=ft.MainAxisAlignment.SPACE_BETWEEN)
 
     fb_key = CW_STATE.get("feedback_key", "msg_inv_start" if is_inv else "msg_start")

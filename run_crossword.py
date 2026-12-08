@@ -1,6 +1,6 @@
 """
 Модуль: run_crossword.py
-Назначение: Точка входа «Спок-Ворд» (Спок-семейство). Авто-подкачка пакетов/баннеров, 3 режима, TTS и связь с БД МФО.
+Назначение: Точка входа «Спок-Ворд» (Спок-семейство). Авто-подкачка, автосохранение настроек, 3 режима, TTS и БД МФО.
 """
 import asyncio
 import sys
@@ -23,17 +23,20 @@ except ImportError:
 
 from crossword_engine.spont_repo import get_round_cards, count_unseen, has_language_pack
 from crossword_engine.pack_loader import sync_packs_background, load_cached_ads
+from crossword_engine.prefs_store import load_user_prefs, save_user_prefs
 from crossword_engine.blind_logic import BlindCrosswordSession
 from crossword_engine.ortho_poll import build_ortho_pool, OrthoPollSession
 from crossword_engine.sound_fx import play_fx, speak_text
 from ui_crossword.state import CW_STATE, THEMES_GALLERY
 from ui_crossword.i18n_cw import tr
-from ui_crossword.settings_dialog import open_settings_matryoshka, open_author_envelope
+from ui_crossword.settings_dialog import open_settings_matryoshka
+from ui_crossword.author_dialog import open_author_envelope
 from ui_crossword.lk_dialog import open_passport_dialog
 from ui_crossword.view_game import build_crossword_screen
 
 def main(page: ft.Page):
     page.horizontal_alignment, page.vertical_alignment = ft.CrossAxisAlignment.CENTER, ft.MainAxisAlignment.CENTER
+    load_user_prefs(CW_STATE)
     CW_STATE["remote_ads"] = load_cached_ads()
 
     if HAS_SPOCK_CORE:
@@ -80,6 +83,7 @@ def main(page: ft.Page):
             render()
 
     def start_new_round():
+        save_user_prefs(CW_STATE)
         init_k = "msg_inv_start" if CW_STATE.get("game_mode") == "inverted" else "msg_start"
         CW_STATE.update({"feedback_key": init_k, "feedback_kw": {}, "feedback_ok": True, "step_lock": None, "step_ok": None})
         session_holder["s"] = _new_session()
@@ -150,7 +154,7 @@ def main(page: ft.Page):
             page=page, session=session_holder["s"], on_swipe=handle_swipe,
             on_ortho_toggle=handle_ortho_toggle, on_ortho_submit=handle_ortho_submit,
             on_spend_mfo=handle_spend_mfo, on_restart=start_new_round, on_cycle_lang=cycle_lang,
-            on_open_settings=lambda: open_settings_matryoshka(page, start_new_round, open_mail),
+            on_open_settings=lambda: open_settings_matryoshka(page, start_new_round, open_mail, session_holder["s"]),
             on_open_lk=lambda: open_passport_dialog(page, id_store, render),
         )
         if real_narrow:

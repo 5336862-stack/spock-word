@@ -1,7 +1,8 @@
 """
 Модуль: ui_crossword/i18n_ortho.py
-Назначение: Локализация режима «Спок-опрос» (Орфография), рекламного слота и ЛК на RU / EN / IT.
+Назначение: Локализация «Спок-опроса», витрины и ЛК на RU / EN / IT.
 """
+from ui_crossword.i18n_share import SHARE_STRINGS
 
 ORTHO_STRINGS = {
     "ru": {
@@ -65,3 +66,6 @@ ORTHO_STRINGS = {
         "ortho_v_romantic_mid": "I piccoli errori aggiugono solo un pizzico di fascino.", "ortho_v_romantic_low": "L'amore fa girare la testa e le lettere danzano.",
     },
 }
+
+for _l, _s in SHARE_STRINGS.items():
+    ORTHO_STRINGS.setdefault(_l, {}).update(_s)
