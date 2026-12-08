@@ -1,6 +1,6 @@
 """
 Модуль: ui_crossword/slang_vote.py
-Назначение: Мастер нового сленга (голосование 3 из 6, проверка ввода названия сленга, подтверждение и отправка Автору).
+Назначение: Мастер нового сленга (плашки 3 из 6 с рисованной галочкой ✓, проверка ввода, подтверждение и отправка).
 """
 from urllib.parse import quote
 import flet as ft
@@ -37,7 +37,9 @@ def build_custom_slang_wizard(page: ft.Page, lang: str, mult: float, on_cancel) 
         color=ft.Colors.WHITE, label_style=ft.TextStyle(color=ft.Colors.AMBER_200),
         border_color=ft.Colors.AMBER_300, focused_border_color=ft.Colors.AMBER_400,
     )
-    poll_lbl = ft.Text(tr(lang, "slang_poll", cur=0), size=int(12 * mult), weight=ft.FontWeight.BOLD, color=ft.Colors.AMBER_200)
+    poll_title = ft.Text(tr(lang, "slang_poll"), size=int(12 * mult), weight=ft.FontWeight.BOLD, color=ft.Colors.AMBER_200)
+    poll_count = ft.Text("# 0/3", size=int(12 * mult), weight=ft.FontWeight.BOLD, color=ft.Colors.AMBER_300)
+    poll_hdr = ft.Row([poll_title, poll_count], alignment=ft.MainAxisAlignment.SPACE_BETWEEN)
     tiles_col = ft.Column(spacing=5)
     send_txt = ft.Text(f"📨 {tr(lang, 'slang_send')}", color=ft.Colors.WHITE, weight=ft.FontWeight.BOLD, size=int(12 * mult))
     send_btn = ft.Button(content=send_txt, bgcolor=ft.Colors.GREY_700, disabled=True)
@@ -45,11 +47,11 @@ def build_custom_slang_wizard(page: ft.Page, lang: str, mult: float, on_cancel) 
     def _six_labels() -> list[str]:
         user_w = name_tf.value.strip() or tr(lang, "slang_default")
         base = [tr(lang, f"pre_{k}").split(" ", 1)[-1] for k in ("business", "youth", "mocking", "romantic")]
-        tail = tr(lang, "pre_custom").split(" ", 1)[-1].split(" (")[0]
+        tail = tr(lang, "pre_custom").split(" ", 1)[-1].split(",")[0]
         return [f"✨ {user_w}"] + base + [tail]
 
     def _refresh():
-        poll_lbl.value = tr(lang, "slang_poll", cur=len(picked))
+        poll_count.value = f"# {len(picked)}/3"
         has_votes = (len(picked) == 3)
         if not has_votes:
             confirm_step["armed"] = False
@@ -63,10 +65,10 @@ def build_custom_slang_wizard(page: ft.Page, lang: str, mult: float, on_cancel) 
 
         pills = [
             ft.Container(
-                content=ft.Text(f"{'☑️ ' if i in picked else '⬜ '}{lbl}", size=int(11 * mult), weight=ft.FontWeight.W_600, color=ft.Colors.WHITE),
-                padding=ft.Padding.symmetric(horizontal=8, vertical=6), border_radius=8, expand=True,
-                bgcolor=ft.Colors.INDIGO_700 if i in picked else "#2E1065",
-                border=ft.Border.all(1.5 if i in picked else 1, ft.Colors.AMBER_300 if i in picked else ft.Colors.PURPLE_300),
+                content=ft.Text(f"{'✓ ' if i in picked else ''}{lbl}", size=int(11 * mult), weight=ft.FontWeight.BOLD, color=ft.Colors.WHITE if i in picked else "#3B0764", text_align=ft.TextAlign.CENTER),
+                padding=ft.Padding.symmetric(horizontal=6, vertical=6), border_radius=8, expand=True, alignment=ft.Alignment.CENTER,
+                bgcolor=ft.Colors.TEAL_600 if i in picked else ft.Colors.PURPLE_100,
+                border=ft.Border.all(2 if i in picked else 1, ft.Colors.AMBER_300 if i in picked else ft.Colors.PURPLE_300),
                 ink=True, on_click=lambda _, idx=i: _toggle(idx),
             ) for i, lbl in enumerate(_six_labels())
         ]
@@ -81,8 +83,7 @@ def build_custom_slang_wizard(page: ft.Page, lang: str, mult: float, on_cancel) 
     def _submit(_):
         cname = name_tf.value.strip()
         if len(cname) < 2:
-            warn_box.visible = True
-            confirm_step["armed"] = False
+            warn_box.visible, confirm_step["armed"] = True, False
             _refresh()
             page.update()
             return
@@ -109,7 +110,7 @@ def build_custom_slang_wizard(page: ft.Page, lang: str, mult: float, on_cancel) 
         padding=12, border_radius=12, bgcolor="#3B0764", border=ft.Border.all(1.5, ft.Colors.AMBER_400),
         content=ft.Column([
             ft.Text(tr(lang, "slang_hint"), size=int(11 * mult), color=ft.Colors.PURPLE_100),
-            warn_box, name_tf, poll_lbl, tiles_col,
+            warn_box, name_tf, poll_hdr, tiles_col,
             ft.Row([send_btn, ft.OutlinedButton(content=ft.Text(tr(lang, "slang_back"), size=int(12 * mult), color=ft.Colors.WHITE), on_click=lambda _: on_cancel())], spacing=8),
         ], spacing=8),
     )

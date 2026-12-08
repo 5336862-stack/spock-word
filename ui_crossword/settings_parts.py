@@ -10,8 +10,8 @@ from ui_crossword.share_dialog import open_share_dialog
 
 def make_pill(label: str, is_sel: bool, bg_on: str, bg_off: str, fg_off: str, brd: str, mult: float, on_click, expand: bool = False) -> ft.Container:
     return ft.Container(
-        content=ft.Text(label, size=int(11 * mult), weight=ft.FontWeight.BOLD, color=ft.Colors.WHITE if is_sel else fg_off),
-        padding=ft.Padding.symmetric(horizontal=8, vertical=6), border_radius=8,
+        content=ft.Text(label, size=int(11 * mult), weight=ft.FontWeight.BOLD, color=ft.Colors.WHITE if is_sel else fg_off, text_align=ft.TextAlign.CENTER),
+        padding=ft.Padding.symmetric(horizontal=6, vertical=6), border_radius=8,
         expand=expand, alignment=ft.Alignment.CENTER if expand else None,
         bgcolor=bg_on if is_sel else bg_off,
         border=ft.Border.all(1.5 if is_sel else 1, brd),
@@ -35,18 +35,18 @@ def make_theme_swatch(t_key: str, cfg: dict, is_sel: bool, on_pick) -> ft.Contai
 
 def build_settings_footer(page: ft.Page, lang: str, mult: float, on_open_mail, session) -> ft.Row:
     def _badge(ico, bg: str, tip: str, cb):
-        return ft.Container(content=ft.Icon(ico, size=16, color=ft.Colors.WHITE), width=30, height=30, alignment=ft.Alignment.CENTER, bgcolor=bg, border_radius=8, tooltip=tip, ink=True, on_click=cb)
+        return ft.Container(content=ft.Icon(ico, size=15, color=ft.Colors.WHITE), width=28, height=28, alignment=ft.Alignment.CENTER, bgcolor=bg, border_radius=7, tooltip=tip, ink=True, on_click=cb)
 
     mail_btn = ft.Container(
         content=ft.Row([ft.Icon(ft.Icons.MAIL_OUTLINE, size=14, color=ft.Colors.WHITE), ft.Text(tr(lang, "author"), size=int(11 * mult), weight=ft.FontWeight.BOLD, color=ft.Colors.WHITE)], spacing=4, tight=True),
-        padding=ft.Padding.symmetric(horizontal=9, vertical=6), border_radius=8, bgcolor=ft.Colors.BLUE_GREY_700,
+        padding=ft.Padding.symmetric(horizontal=8, vertical=6), border_radius=8, bgcolor=ft.Colors.BLUE_GREY_700,
         ink=True, on_click=lambda _: (page.pop_dialog(), on_open_mail()),
     )
     soc = [
         _badge(ft.Icons.SHARE, "#10B981", tr(lang, "sh_title"), lambda _: (page.pop_dialog(), open_share_dialog(page, session))),
-        _badge(ft.Icons.AUTO_AWESOME, "#7C3AED", "MAX", lambda _: open_ext_url(page, AUTHOR_CONTACTS["max"])),
+        _badge(ft.Icons.CHAT_BUBBLE_OUTLINE, "#4F46E5", "MAX", lambda _: open_ext_url(page, AUTHOR_CONTACTS["max"])),
         _badge(ft.Icons.SEND, "#24A1DE", "Telegram", lambda _: open_ext_url(page, AUTHOR_CONTACTS["tg"])),
         _badge(ft.Icons.PHONE, "#25D366", "WhatsApp", lambda _: open_ext_url(page, AUTHOR_CONTACTS["wa"])),
         _badge(ft.Icons.PERSON, "#EE8208", "OK", lambda _: open_ext_url(page, AUTHOR_CONTACTS["ok"])),
     ]
-    return ft.Row([mail_btn, ft.Row(soc, spacing=4)], alignment=ft.MainAxisAlignment.SPACE_BETWEEN)
+    return ft.Row([mail_btn, ft.Row(soc, spacing=3)], alignment=ft.MainAxisAlignment.SPACE_BETWEEN)

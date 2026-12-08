@@ -36,6 +36,7 @@ from ui_crossword.view_game import build_crossword_screen
 
 def main(page: ft.Page):
     page.horizontal_alignment, page.vertical_alignment = ft.CrossAxisAlignment.CENTER, ft.MainAxisAlignment.CENTER
+    page.window.width, page.window.height = 460, 675
     load_user_prefs(CW_STATE)
     CW_STATE["remote_ads"] = load_cached_ads()
 
@@ -158,12 +159,13 @@ def main(page: ft.Page):
             on_open_lk=lambda: open_passport_dialog(page, id_store, render),
         )
         if real_narrow:
+            page.floating_action_button = None
             top_pad = 30 if is_native_mob else 8
             page.add(ft.SafeArea(content=ft.Container(content=body, expand=True, padding=ft.Padding(left=10, right=10, top=top_pad, bottom=8), bgcolor=t_cfg["frame_bg"]), expand=True))
         else:
-            frame = ft.Container(content=body, width=375 if is_mob else 880, height=700 if is_mob else 560, padding=16, bgcolor=t_cfg["frame_bg"], border_radius=26 if is_mob else 16, border=ft.Border.all(2 if is_mob else 1, t_cfg["accent"]))
-            side_toggle = ft.IconButton(icon=ft.Icons.DESKTOP_WINDOWS if is_mob else ft.Icons.SMARTPHONE, bgcolor=t_cfg["frame_bg"], on_click=lambda _: (CW_STATE.update({"is_mobile": not is_mob}), render()))
-            page.add(ft.Row([frame, side_toggle], alignment=ft.MainAxisAlignment.CENTER, vertical_alignment=ft.CrossAxisAlignment.START, spacing=6))
+            frame = ft.Container(content=body, width=375 if is_mob else 880, height=610 if is_mob else 540, padding=14, bgcolor=t_cfg["frame_bg"], border_radius=24 if is_mob else 16, border=ft.Border.all(2 if is_mob else 1, t_cfg["accent"]))
+            page.floating_action_button = ft.FloatingActionButton(icon=ft.Icons.DESKTOP_WINDOWS if is_mob else ft.Icons.SMARTPHONE, mini=True, bgcolor=t_cfg["frame_bg"], on_click=lambda _: (CW_STATE.update({"is_mobile": not is_mob}), render()))
+            page.add(frame)
         page.update()
 
     page.on_resize = lambda _: render()

@@ -7,7 +7,7 @@ SHARE_STRINGS = {
     "ru": {
         "slang_hint": "Ваше предложение нового сленга выставится на голосование с выбором 3 из 6 сленгов, поэтому пройдите Спок-опрос сами:",
         "slang_input": "Название вашего сленга", "slang_default": "Свой сленг",
-        "slang_poll": "Выберите 3 предпочтительных сленга ({cur}/3):",
+        "slang_poll": "Выбери 3 сленга из 6",
         "slang_send": "Отправить", "slang_confirm": "Подтвердить отправку Автору", "slang_back": "Вернуться",
         "slang_thanks_t": "🎉 Заявка передана в Оазис!",
         "slang_thanks_b": "Ваш сленг «{name}» отправлен на рассмотрение (vgu24@mail.ru). Благодарим! Делитесь ссылкой с друзьями — в новой версии ваш стиль может попасть в официальный список Настроек.",
@@ -29,7 +29,7 @@ SHARE_STRINGS = {
     "en": {
         "slang_hint": "Your new slang proposal enters a community vote picking 3 of 6 slangs, so complete the Spock-Poll yourself first:",
         "slang_input": "Your slang title", "slang_default": "Custom Slang",
-        "slang_poll": "Pick 3 preferred slangs ({cur}/3):",
+        "slang_poll": "Pick 3 slangs out of 6",
         "slang_send": "Submit", "slang_confirm": "Confirm & Send to Author", "slang_back": "Back",
         "slang_thanks_t": "🎉 Proposal Sent to Oasis!",
         "slang_thanks_b": "Your slang «{name}» has been sent for review (vgu24@mail.ru). Thank you! Share the link with friends — in the next update it may join Settings.",
@@ -51,7 +51,7 @@ SHARE_STRINGS = {
     "it": {
         "slang_hint": "La tua proposta di slang entrerà nel sondaggio con scelta di 3 su 6 slang, quindi completa prima tu lo Spock-Poll:",
         "slang_input": "Nome del tuo slang", "slang_default": "Nuovo Slang",
-        "slang_poll": "Scegli 3 slang preferiti ({cur}/3):",
+        "slang_poll": "Scegli 3 slang su 6",
         "slang_send": "Invia", "slang_confirm": "Conferma invio all'Autore", "slang_back": "Indietro",
         "slang_thanks_t": "🎉 Proposta inviata all'Oasi!",
         "slang_thanks_b": "Il tuo slang «{name}» è stato inviato per la valutazione (vgu24@mail.ru). Grazie! Condividi il link con gli amici.",

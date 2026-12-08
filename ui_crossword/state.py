@@ -1,6 +1,6 @@
 """
 Модуль: ui_crossword/state.py
-Назначение: Состояние интерфейса Спок-Ворда и 5 контрастных тем оформления с точными цветами текста и витрины.
+Назначение: Состояние интерфейса Спок-Ворда и 5 контрастных тем оформления (старт в мобильном виде).
 """
 import flet as ft
 
@@ -44,7 +44,7 @@ CW_STATE = {
     "lang": "ru", "game_mode": "classic", "theme_key": "bright_color",
     "preset_key": "mocking", "slang_key": "mocking", "selected_topics": [],
     "seen_ids": set(), "voice_on": False, "tts_on": False, "font_pct": 50,
-    "is_mobile": False, "balance_mfo": 0.0, "user_id": "u_local",
+    "is_mobile": True, "balance_mfo": 0.0, "user_id": "u_local",
     "recovery_seed": "аккорд-ветер-волна-голос-струна-ритм",
     "feedback_ok": True, "feedback_key": "msg_start", "feedback_kw": {},
     "step_lock": None, "step_ok": None,

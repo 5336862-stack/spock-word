@@ -1,11 +1,11 @@
 {
-  "lang": "ru",
+  "lang": "it",
   "game_mode": "classic",
-  "theme_key": "dim_color",
-  "preset_key": "custom",
+  "theme_key": "mid_color",
+  "preset_key": "mocking",
   "slang_key": "mocking",
   "selected_topics": [],
-  "voice_on": false,
+  "voice_on": true,
   "tts_on": false,
-  "font_pct": 50
+  "font_pct": 100
 }
