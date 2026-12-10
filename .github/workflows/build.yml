@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag (e.g. v1.5)'
+        description: 'Release tag (e.g. v1.6)'
         required: true
         default: 'v1.6'
 
@@ -50,23 +50,25 @@ jobs:
       - name: Rename and Slim Artifact
         shell: bash
         run: |
+          VER="${{ github.event.inputs.tag || github.ref_name }}"
           mkdir -p dist
           if [ "${{ matrix.target }}" = "apk" ]; then
+            OUT_APK="dist/spock-word-${VER}.apk"
             if ls build/apk/*arm64-v8a*.apk 1> /dev/null 2>&1; then
-              cp build/apk/*arm64-v8a*.apk dist/spock-word.apk
+              cp build/apk/*arm64-v8a*.apk "$OUT_APK"
             else
-              cp build/apk/*.apk dist/spock-word.apk
-              zip -d dist/spock-word.apk "lib/x86_64/*" "lib/armeabi-v7a/*" || true
+              cp build/apk/*.apk "$OUT_APK"
+              zip -d "$OUT_APK" "lib/x86_64/*" "lib/armeabi-v7a/*" || true
               ZIPALIGN=$(find $ANDROID_HOME/build-tools -name zipalign | sort -V | tail -n 1)
               APKSIGNER=$(find $ANDROID_HOME/build-tools -name apksigner | sort -V | tail -n 1)
-              $ZIPALIGN -p -f 4 dist/spock-word.apk dist/aligned.apk
+              $ZIPALIGN -p -f 4 "$OUT_APK" dist/aligned.apk
               keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-              $APKSIGNER sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android --out dist/spock-word.apk dist/aligned.apk
+              $APKSIGNER sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android --out "$OUT_APK" dist/aligned.apk
               rm -f dist/aligned.apk debug.keystore
             fi
-            ls -lh dist/spock-word.apk
+            ls -lh "$OUT_APK"
           else
-            cd build/windows && 7z a ../../dist/spock-word-windows.zip *
+            cd build/windows && 7z a "../../dist/spock-word-${VER}-windows.zip" *
           fi
       - name: Upload to Release
         uses: softprops/action-gh-release@v2

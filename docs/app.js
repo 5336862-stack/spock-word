@@ -1,4 +1,5 @@
 let DICT = {};
+const VER = "v1.6";
 
 const detectLang = () => {
   const saved = localStorage.getItem("spock_lang");
@@ -38,7 +39,7 @@ const isMobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
 ["btnApk", "btnApk2"].forEach((id) => {
   const el = document.getElementById(id);
   if (el) {
-    el.href = `${REL}/download/spock-word.apk`;
+    el.href = `${REL}/download/spock-word-${VER}.apk`;
     if (!isMobile) el.classList.add("alt");
   }
 });
@@ -46,7 +47,7 @@ const isMobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
 ["btnWin", "btnWin2"].forEach((id) => {
   const el = document.getElementById(id);
   if (el) {
-    el.href = `${REL}/download/spock-word-windows.zip`;
+    el.href = `${REL}/download/spock-word-${VER}-windows.zip`;
     if (!isMobile) el.classList.remove("alt");
   }
 });
