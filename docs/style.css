@@ -1,5 +1,5 @@
 :root {
-  color-scheme: only dark;
+  color-scheme: only light;
   --bg: #3b3528;
   --bg-soft: #463f30;
   --card: #524a38;
@@ -11,7 +11,7 @@
   --brd: #6b614b;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-html, body { background-color: #3b3528 !important; color: #faf6eb !important; line-height: 1.55; padding: 16px; }
+html, body { background-color: #3b3528; color: #faf6eb; line-height: 1.55; padding: 16px; }
 .wrap { max-width: 960px; margin: 0 auto; }
 
 header { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 18px; border-bottom: 1px solid var(--brd); flex-wrap: wrap; gap: 10px; }
@@ -71,20 +71,5 @@ h2 { font-size: 1.4rem; margin: 34px 0 18px; color: var(--accent); border-bottom
 .cta-box { background: var(--card); border: 1px solid var(--accent); border-radius: 16px; padding: 24px; margin-top: 30px; text-align: center; }
 .cta-box h3 { font-size: 1.28rem; margin-bottom: 6px; color: var(--text); }
 .cta-box p { color: var(--muted); margin-bottom: 16px; font-size: .94rem; }
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --bg: #f6f1e3;
-    --bg-soft: #ebe3ce;
-    --card: #ffffff;
-    --accent: #b45309;
-    --accent-dark: #ffffff;
-    --text: #232018;
-    --muted: #5c5544;
-    --brd: #d6cbb3;
-  }
-  h1, .mode-text h3, .mon-card h3, .cta-box h3 { color: #1c1917; }
-}
 
 footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--brd); color: var(--muted); font-size: .84rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
