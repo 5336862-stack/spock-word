@@ -25,3 +25,117 @@
 - `ui_crossword/` — интерфейс и локализация (`view_game.py`, `board_modes.py`, `ortho_board.py`, `ad_banner.py`, `lk_dialog.py`, `settings_dialog.py`, `state.py`, `widgets_cw.py`, `i18n_cw.py`, `i18n_ortho.py`).
 - `docs/` — статическая витрина и веб-пакеты (`index.html`, `app.js`, `CNAME`, `spock/manifest.json`, `spock/packs/*.json`).
 - `run_crossword.py` — сборка зависимостей и запуск приложения.
+
+## 📂 Актуальная структура
+<!-- STRUCTURE_START -->
+```text
+📁 _Crossword/
+├── .flet/
+│   ├── storage/
+│   │   ├── cache/
+│   │   ├── data/
+│   │   └── temp/
+│   │       ├── tmpumu2w5fn/
+│   │       │   ├── index.html
+│   │       │   └── manifest.json
+│   │       └── tmpxg5seixr/
+│   │           ├── 09e0bdd76cc37c45a7a424927d1f08cdc08e22e764bf2d032d29640d75efaff8.gz
+│   │           ├── 31712c9c356be6799710f070ed75bc3e69d0549988e6dfd0df9dab158476a61f.gz
+│   │           ├── 8ace5c0b78034f87af21fd38892d7f0edb7ee8e2bc3eb4ac7d2ccb87a8134a86.gz
+│   │           ├── b8ea8d8e1ac23e92e4a01c1bf94ed12f817441926297083db534fb7b35b06eec.gz
+│   │           ├── c96b1c41671dcea46e69b1248c19fa077c686f82779065566e06924d0ad3361f.gz
+│   │           ├── da363628ef14a58c66a9ead77c0df39354072158be107b7ff43890c57633e9da.gz
+│   │           └── f372080cd7d33bd0e61ddb0035d8f7cf74699e2475c9bd6ff4743893d3e46671.gz
+│   ├── .gitignore
+│   └── README.md
+├── .github/
+│   └── workflows/
+│       └── build.yml
+├── _Chat_Vault/
+│   └── 2026-12-10_0121_разобрал_вашу_«кашу»_атомарных_заметок_объединил.md
+├── crossword_engine/
+│   ├── blind_logic.py
+│   ├── ortho_poll.py
+│   ├── pack_loader.py
+│   ├── prefs_store.py
+│   ├── sound_fx.py
+│   └── spont_repo.py
+├── docs/
+│   ├── spock/
+│   │   ├── packs/
+│   │   │   ├── cinema_v2_en.json
+│   │   │   ├── cinema_v2_it.json
+│   │   │   ├── cinema_v2_ru.json
+│   │   │   ├── culture_v2_en.json
+│   │   │   ├── culture_v2_it.json
+│   │   │   ├── culture_v2_ru.json
+│   │   │   ├── economy_v2_en.json
+│   │   │   ├── economy_v2_it.json
+│   │   │   ├── economy_v2_ru.json
+│   │   │   ├── politics_v2_en.json
+│   │   │   ├── politics_v2_it.json
+│   │   │   ├── politics_v2_ru.json
+│   │   │   ├── science_v2_en.json
+│   │   │   ├── science_v2_it.json
+│   │   │   ├── science_v2_ru.json
+│   │   │   ├── sport_v2_en.json
+│   │   │   ├── sport_v2_it.json
+│   │   │   └── sport_v2_ru.json
+│   │   └── manifest.json
+│   ├── app.js
+│   ├── CNAME
+│   ├── i18n_landing.json
+│   └── index.html
+├── packs/
+│   ├── .ads_cache.json
+│   ├── .user_prefs.json
+│   ├── cinema_v2_en.json
+│   ├── cinema_v2_it.json
+│   ├── cinema_v2_ru.json
+│   ├── culture_v2_en.json
+│   ├── culture_v2_it.json
+│   ├── culture_v2_ru.json
+│   ├── economy_v2_en.json
+│   ├── economy_v2_it.json
+│   ├── economy_v2_ru.json
+│   ├── politics_v2_en.json
+│   ├── politics_v2_it.json
+│   ├── politics_v2_ru.json
+│   ├── science_v2_en.json
+│   ├── science_v2_it.json
+│   ├── science_v2_ru.json
+│   ├── sport_v2_en.json
+│   ├── sport_v2_it.json
+│   └── sport_v2_ru.json
+├── ui_crossword/
+│   ├── ad_banner.py
+│   ├── author_dialog.py
+│   ├── board_modes.py
+│   ├── i18n_cw.py
+│   ├── i18n_ortho.py
+│   ├── i18n_share.py
+│   ├── lang_picker.py
+│   ├── lk_dialog.py
+│   ├── ortho_board.py
+│   ├── settings_dialog.py
+│   ├── settings_parts.py
+│   ├── share_dialog.py
+│   ├── slang_vote.py
+│   ├── state.py
+│   ├── view_game.py
+│   └── widgets_cw.py
+├── .gitignore
+├── apply.py
+├── CHANGELOG.md
+├── decorators.py
+├── pyproject.toml
+├── README.md
+├── requirements.txt
+├── run_crossword.py
+├── tools_pack_writer.py
+├── tools_sync_web_packs.py
+├── tools_test_oasis_sync.py
+└── VERSION
+```
+*Зафиксировано SwissTools: 2026-12-10 01:21 | Версия: v1.5.0*
+<!-- STRUCTURE_END -->

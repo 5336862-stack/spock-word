@@ -3,56 +3,111 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Co-Perpetuum — Оазис соэволюции с ИИ</title>
-  <style>
-    :root { --bg:#0d131a; --card:#151f2b; --accent:#10b981; --gold:#f59e0b; --text:#e2e8f0; --muted:#94a3b8; }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
-    body { background:var(--bg); color:var(--text); line-height:1.55; padding:16px; }
-    .wrap { max-width:960px; margin:0 auto; }
-    header { display:flex; justify-content:space-between; align-items:center; padding:12px 0 20px; border-bottom:1px solid #243242; }
-    .logo { font-size:1.25rem; font-weight:800; color:var(--accent); }
-    select, input { background:#0f172a; color:var(--text); border:1px solid #334155; border-radius:8px; padding:6px 10px; }
-    .hero { padding:28px 0 20px; }
-    h1 { font-size:1.85rem; margin-bottom:10px; }
-    .sub { color:var(--muted); max-width:720px; }
-    .passport { display:none; margin-top:14px; padding:10px 14px; background:#1e293b; border-left:4px solid var(--gold); border-radius:8px; font-size:.9rem; }
-    h2 { font-size:1.3rem; margin:26px 0 14px; color:var(--accent); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
-    .card { background:var(--card); border:1px solid #243242; border-radius:14px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; }
-    .tag { display:inline-block; font-size:.75rem; font-weight:700; color:var(--gold); border:1px solid var(--gold); border-radius:6px; padding:2px 8px; margin-bottom:8px; width:fit-content; }
-    .card h3 { font-size:1.15rem; margin-bottom:6px; }
-    .card p { color:var(--muted); font-size:.92rem; margin-bottom:14px; }
-    .dl-group { display:flex; flex-direction:column; gap:7px; }
-    .btn { display:inline-block; text-align:center; background:var(--accent); color:#052e16; font-weight:700; text-decoration:none; padding:9px 14px; border-radius:9px; font-size:.9rem; }
-    .btn.alt { background:#334155; color:var(--text); }
-    .sub-link { text-align:center; font-size:.78rem; color:var(--muted); text-decoration:none; margin-top:2px; }
-    .calc { background:var(--card); border:1px solid #243242; border-radius:14px; padding:20px; margin-top:10px; }
-    .calc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin:14px 0; }
-    .calc label { display:block; font-size:.82rem; color:var(--muted); margin-bottom:4px; }
-    .calc input { width:100%; font-size:1rem; font-weight:700; }
-    .res { display:flex; gap:20px; flex-wrap:wrap; padding-top:12px; border-top:1px solid #243242; }
-    .res div span { display:block; font-size:.8rem; color:var(--muted); }
-    .res div strong { font-size:1.35rem; color:var(--gold); }
-    footer { margin-top:34px; padding-top:16px; border-top:1px solid #243242; color:var(--muted); font-size:.85rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
-  </style>
+  <title>Спок-Ворд v1.6 — Оазис Co-Perpetuum</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="logo">🌱 Co-Perpetuum • <span data-i18n="oasis">Оазис</span></div>
-    <select id="langSel" aria-label="Language"><option value="ru">🌐 RU</option><option value="en">🌐 EN</option><option value="it">🌐 IT</option></select>
+    <div class="logo">🧩 Спок-Ворд • <span data-i18n="oasis">Оазис</span></div>
+    <div class="lang-bar" role="group" aria-label="Выбор языка">
+      <button type="button" class="lang-btn active" data-lang="ru">
+        <svg class="flag-svg" viewBox="0 0 3 2"><rect width="3" height="2" fill="#fff"/><rect width="3" height="1.33" y="0.67" fill="#0039a6"/><rect width="3" height="0.67" y="1.33" fill="#d52b1e"/></svg>
+        RU
+      </button>
+      <button type="button" class="lang-btn" data-lang="en">
+        <svg class="flag-svg" viewBox="0 0 60 30"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/></svg>
+        EN
+      </button>
+      <button type="button" class="lang-btn" data-lang="it">
+        <svg class="flag-svg" viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect width="1" height="2" x="1" fill="#fff"/><rect width="1" height="2" x="2" fill="#ce2b37"/></svg>
+        IT
+      </button>
+    </div>
   </header>
+
   <section class="hero">
-    <h1 data-i18n="h1">Оазис регулярного творчества и соэволюции с ИИ</h1>
-    <p class="sub" data-i18n="sub">Единая экосистема приложений с общим кошельком МФО и ключом восстановления: тренируйте интеллект, создавайте музыку и побеждайте прокрастинацию.</p>
-    <div id="passportBox" class="passport"></div>
+    <div>
+      <span class="tag" data-i18n="badge_ver">Версия 1.6 • Бесплатно</span>
+      <h1 data-i18n="h1">Спок-Ворд: лови галлюцинации ИИ и прокачивай интеллект</h1>
+      <p class="sub" data-i18n="sub">Интеллектуальная словесная игра на 360 карточек в 4 стилях сленга. Находи ошибки нейросети, проверяй грамотность и зарабатывай МФО в экосистеме Оазис.</p>
+      <div class="dl-row">
+        <a id="btnApk" class="btn" href="#" data-i18n="btn_apk">📱 Скачать для Android (APK)</a>
+        <a id="btnWin" class="btn alt" href="#" data-i18n="btn_win">💻 Скачать для Windows (EXE)</a>
+      </div>
+      <div class="safe-note" data-i18n="safe_note">✓ 100% бесплатно • Без подписок и привязки карты • Чистый установщик</div>
+      <a class="sub-link" href="#" target="_blank" data-i18n="rel_link">Все файлы релиза v1.6 на GitHub ↗</a>
+      <div id="passportBox" class="passport"></div>
+    </div>
+    <div class="phone-shot">
+      <img src="img/screen_main.jpg" alt="Спок-Ворд главный экран" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+      <div class="shot-hint" style="display:none;">📸 <b>docs/img/screen_main.jpg</b></div>
+    </div>
   </section>
-  <h2 data-i18n="apps_title">Витрина семейства Оазис</h2>
-  <section class="grid">
-    <article class="card"><div><span class="tag">v1.5 • RU / EN / IT</span><h3>🧩 <span data-i18n="cw_t">Спок-Ворд</span></h3><p data-i18n="cw_d">Интеллектуальная игра на 360 карточек: ловите галлюцинации ИИ, угадывайте Термины, Определения и проверяйте орфографию в «Спок-опросе».</p></div><div class="dl-group"><a id="btnApk" class="btn" href="https://github.com" data-i18n="cw_apk">📱 Скачать для Android (APK)</a><a id="btnWin" class="btn alt" href="https://github.com" data-i18n="cw_win">💻 Скачать для Windows (ZIP)</a><a class="sub-link" href="https://github.com" target="_blank" data-i18n="cw_rel">Все файлы релиза v1.5 ↗</a></div></article>
-    <article class="card"><div><span class="tag">AI AUDIO LAB</span><h3>🎵 <span data-i18n="mb_t">МузБокс</span></h3><p data-i18n="mb_d">Генеративная музыкальная студия семейства. Тратьте накопленные в Спок-Ворде МФО по единому 6-словному ключу восстановления.</p></div><a class="btn alt" href="#calc" data-i18n="mb_btn">Единый кошелёк МФО</a></article>
+
+  <h2 data-i18n="sec_modes">Три режима игры и 4 стиля сленга</h2>
+
+  <article class="mode-row">
+    <div class="phone-shot">
+      <img src="img/mode_def.jpg" alt="Режим Определение" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+      <div class="shot-hint" style="display:none;">📸 <b>docs/img/mode_def.jpg</b></div>
+    </div>
+    <div class="mode-text">
+      <h3 data-i18n="m1_t">🧩 Определение</h3>
+      <p data-i18n="m1_d">ИИ угадывает слово по определению в выбранном стиле (Деловой, Насмешливый, Молодёжный, Романтический). Левая кнопка — если поймал «Бред ИИ», правая — если слово правильное «В точку!».</p>
+    </div>
+  </article>
+
+  <article class="mode-row flip">
+    <div class="mode-text">
+      <h3 data-i18n="m2_t">🔄 Термин</h3>
+      <p data-i18n="m2_d">Дано слово и два определения: одно настоящее, второе — правдоподобная выдумка нейросети. Выбери истину в один клик.</p>
+    </div>
+    <div class="phone-shot">
+      <img src="img/mode_term.jpg" alt="Режим Термин" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+      <div class="shot-hint" style="display:none;">📸 <b>docs/img/mode_term.jpg</b></div>
+    </div>
+  </article>
+
+  <article class="mode-row">
+    <div class="phone-shot">
+      <img src="img/mode_ortho.jpg" alt="Режим Орфография" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+      <div class="shot-hint" style="display:none;">📸 <b>docs/img/mode_ortho.jpg</b></div>
+    </div>
+    <div class="mode-text">
+      <h3 data-i18n="m3_t">✍️ Орфография</h3>
+      <p data-i18n="m3_d">Проверка орфографии: сетка из 10 слов (5 правильных и 5 с хитрыми опечатками ИИ). Найди все 5 грамотных слов и получи вердикт.</p>
+    </div>
+  </article>
+
+  <h2 data-i18n="sec_mon">Честная модель: бесплатно навсегда</h2>
+  <section class="mon-wrap">
+    <div class="mon-list">
+      <article class="mon-card">
+        <h3 data-i18n="mon_1_t">Никаких скрытых платежей</h3>
+        <p data-i18n="mon_1_d">Все 360 карточек, 6 тем (Наука, Экономика, Спорт, Культура, Политика, Кино) и 3 языка доступны сразу после установки.</p>
+      </article>
+      <article class="mon-card">
+        <h3 data-i18n="mon_2_t">Динамическая витрина без спама</h3>
+        <p data-i18n="mon_2_d">Приложение развивается за счёт аккуратных рекламных блоков Оазиса внизу экрана.</p>
+      </article>
+    </div>
+    <div class="phone-shot">
+      <img src="img/screen_settings.jpg" alt="Настройки Спок-Ворд" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+      <div class="shot-hint" style="display:none;">📸 <b>docs/img/screen_settings.jpg</b></div>
+    </div>
   </section>
-  <footer><span>© 2026–2027 Co-Perpetuum (coperpetuum.ru / coperp.ru)</span><span>author@coperpetuum.ru</span></footer>
+
+  <section class="cta-box">
+    <h3 data-i18n="cta_bottom_t">Готов проверить свою интуицию против ИИ?</h3>
+    <p data-i18n="cta_bottom_d">Скачай Спок-Ворд v1.6 прямо сейчас — регистрация не требуется.</p>
+    <div class="dl-row" style="justify-content:center;">
+      <a id="btnApk2" class="btn" href="#" data-i18n="btn_apk">📱 Скачать для Android (APK)</a>
+      <a id="btnWin2" class="btn alt" href="#" data-i18n="btn_win">💻 Скачать для Windows (EXE)</a>
+    </div>
+  </section>
+
+  <footer><span>© 2026–2027 Co-Perpetuum (coperpetuum.ru / coperp.ru)</span><span>vgu24@mail.ru</span></footer>
 </div>
 <script src="app.js"></script>
 </body>
